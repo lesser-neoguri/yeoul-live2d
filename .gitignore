@@ -1,0 +1,21 @@
+# Dependencies and local configuration
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+
+# Generated browser assets (npm run bundle)
+/art/model.js
+/art/mood[0-4].png
+/Yeoul*.html
+
+# Local exports and older builds. The current build is in Releases.
+/Yeoul*.zip
+/Yeoul*.png
+/Yeoul*.mp4
+/Yeoul*.psd

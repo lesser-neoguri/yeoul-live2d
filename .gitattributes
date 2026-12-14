@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.moc3 binary
+tracking/landmarker.js binary linguist-vendored
+tracking/NOTICE -text -whitespace linguist-vendored
+native/moc3/** linguist-vendored
+native/atlas.json linguist-generated
+Yeoul/**/*.json linguist-generated

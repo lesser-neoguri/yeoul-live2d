@@ -1,0 +1,61 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "Yeoul.moc3",
+    "Textures": [
+      "Yeoul.2048/texture_00.png"
+    ],
+    "Physics": "Yeoul.physics3.json",
+    "DisplayInfo": "Yeoul.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "Joy",
+        "File": "expressions/Joy.exp3.json"
+      },
+      {
+        "Name": "Wink",
+        "File": "expressions/Wink.exp3.json"
+      },
+      {
+        "Name": "Shy",
+        "File": "expressions/Shy.exp3.json"
+      },
+      {
+        "Name": "Surprise",
+        "File": "expressions/Surprise.exp3.json"
+      }
+    ],
+    "Motions": {
+      "Idle": [
+        {
+          "File": "motions/Idle.motion3.json"
+        }
+      ],
+      "Turn": [
+        {
+          "File": "motions/Turn.motion3.json",
+          "FadeInTime": 0.15,
+          "FadeOutTime": 0.16
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ],
+  "HitAreas": []
+}

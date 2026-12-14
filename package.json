@@ -1,0 +1,23 @@
+{
+  "name": "yeoul-live2d",
+  "version": "5.0.0",
+  "scripts": {
+    "prestart": "npm run bundle",
+    "start": "node tools/serve.cjs",
+    "pretest": "npm run bundle",
+    "test": "node tools/test.cjs && node tools/stability-test.cjs && node tools/silhouette-test.cjs && node tools/tracking-test.mjs",
+    "art": "sh tools/regenerate.sh",
+    "bundle": "node tools/bundle.cjs && node tools/expressions.cjs && node tools/standalone.cjs",
+    "psd": "node tools/layered.cjs",
+    "hair": "node tools/hair-sheet.cjs && zip -j -X Yeoul-hair-layers.zip layers/nape.png layers/crown.png layers/sideL.png layers/sideR.png layers/lockL.png layers/lockR.png layers/fringeL.png layers/fringeC.png layers/fringeR.png layers/forelock.png layers/curl.png layers/pin.png",
+    "hair-preview": "node tools/hair-preview.cjs",
+    "preview": "node tools/preview.cjs"
+  },
+  "description": "여울 · 파스텔풍 단발 여우 캐릭터와 Live2D 모델",
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "ag-psd": "^34.2.6",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

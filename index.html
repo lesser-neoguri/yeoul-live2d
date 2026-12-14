@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffe5d3">
+  <title>여울 · YEOUL</title>
+  <link rel="stylesheet" href="web/studio.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M6 9c-2.5.8-4 2-4 3.4 0 2.3 4.5 4.2 10 4.2s10-1.9 10-4.2C22 11 20.5 9.8 18 9M5 13l-3-.7L2.8 9"/><ellipse cx="12" cy="11.8" rx="5.4" ry="8.1" stroke-dasharray="18 3 8 3 10"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M7 6 9 3.5h6L17 6h2.5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="track" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M8.6 9v1m6.8-1v1M8.5 14q3.5 4 7 0"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6"/></symbol>
+    <symbol id="paint" viewBox="0 0 24 24"><path d="M12 21.5A9.5 9.5 0 1 1 21.5 12c0 2-1.5 3.2-3.6 3.2h-1.7a1.8 1.8 0 0 0-1.5 2.8c1.1 1.9-.1 3.5-2.7 3.5Z"/><path d="M6.7 12.5h.1m1.4-4.3h.1m4.4-1.4h.1m4.2 3.3h.1" stroke-width="3"/></symbol>
+    <symbol id="hide" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="min" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><path d="M7.5 8a4.5 4.5 0 1 1 6.1 4.2 2.6 2.6 0 0 0-1.6 2.4V15m0 4.3h.01" stroke-width="2.5"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="eyeOff" viewBox="0 0 24 24"><path d="M3 3l18 18M10 4.8c5-1 9 2.2 12 7.2l-2.5 3M6 7l-4 5q6 9 14.5 6.3M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+  </svg>
+  <main id="stage" aria-label="여울 캐릭터">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <canvas id="model" aria-label="살구빛 단발머리 여우 여울"></canvas>
+    <canvas id="emotes" aria-hidden="true"></canvas>
+  </main>
+  <header class="ui">
+    <div class="brand">
+      <svg viewBox="0 0 56 56" fill="none" aria-hidden="true">
+        <path d="M9 25C6 17 7 8 10 5c6 1 12 5 15 9 3-.5 5-.5 8 0 4-5 9-8 14-9 3 5 2 15 0 20l4 7-4 .5 4 2c-3 8-15 15-23 15S8 43 5 35l4-2L5 32Z" fill="#e5795b"/>
+        <path d="M12 19c-1-3-1-7-.2-9l7 6m25 3c1-3 1-7 .2-9l-7 6" fill="#ffdab9"/>
+        <path d="M10 34c8-6 15 0 18 3 3-4 11-8 18-3-3 7-13 12-18 12s-15-5-18-12Z" fill="#fff7e5"/>
+        <path d="M25 35q3-2 6 0-2.5 5-6 0" fill="#823d32"/>
+        <path d="M14 29q3-4 6 0m16 0q3-4 6 0" stroke="#743d34" stroke-linecap="round" stroke-width="2.5"/>
+        <path d="M34 17q5 1 7-4 1 5 6 6-6 2-7 6-1-5-6-8" fill="#fff6ca"/>
+      </svg>
+      <div><h1>여울</h1><span>YEOUL</span></div>
+    </div>
+    <div class="tools">
+      <button id="turn" aria-label="회전 보기" title="좌우 회전 미리보기  T" aria-pressed="false"><svg><use href="#orbit"/></svg><span>회전 보기</span></button>
+      <button id="mic" aria-label="마이크 립싱크" title="마이크 립싱크  M" aria-pressed="false"><svg><use href="#audio"/></svg><span>마이크</span><i></i></button>
+      <button id="cam" aria-label="카메라 얼굴 추적" title="카메라 얼굴 추적  C" aria-pressed="false"><svg><use href="#track"/></svg><span>얼굴 추적</span><i></i></button>
+      <button id="snap" aria-label="투명 PNG 저장" title="투명 PNG 저장  S"><svg><use href="#camera"/></svg></button>
+      <button id="clean" aria-label="메뉴 숨기기" title="메뉴 숨기기  H"><svg><use href="#hide"/></svg></button>
+    </div>
+  </header>
+  <div id="moods" class="ui" role="group" aria-label="표정">
+    <button data-mood="0" title="기본  1" aria-pressed="true"><img src="art/mood0.png" alt="">기본</button>
+    <button data-mood="1" title="웃음  2" aria-pressed="false"><img src="art/mood1.png" alt="">웃음</button>
+    <button data-mood="2" title="윙크  3" aria-pressed="false"><img src="art/mood2.png" alt="">윙크</button>
+    <button data-mood="3" title="수줍음  4" aria-pressed="false"><img src="art/mood3.png" alt="">수줍음</button>
+    <button data-mood="4" title="놀람  5" aria-pressed="false"><img src="art/mood4.png" alt="">놀람</button>
+  </div>
+  <aside class="ui">
+    <div class="utilities">
+      <button id="help" aria-label="사용법" title="사용법  ?"><svg><use href="#question"/></svg></button>
+      <button id="layers" aria-label="머리카락 레이어" aria-keyshortcuts="L" title="머리카락 레이어  L" aria-expanded="false" aria-controls="hairPanel" disabled><svg><use href="#stack"/></svg></button>
+      <section id="hairPanel" aria-labelledby="hairTitle" hidden>
+        <div class="hair-heading">
+          <h2 id="hairTitle">머리카락</h2>
+          <button id="showHair">모두 표시</button>
+          <button id="closeHair" aria-label="레이어 닫기" title="닫기  Esc"><svg><use href="#close"/></svg></button>
+        </div>
+        <div id="hairParts" role="group" aria-label="레이어 표시">
+          <button data-hair="pin">꽃과 머리핀</button>
+          <button data-hair="curl">삐침머리</button>
+          <button data-hair="forelock">가르마 웨이브</button>
+          <button data-hair="fringeR">오른쪽 앞머리</button>
+          <button data-hair="fringeC">가운데 앞머리</button>
+          <button data-hair="fringeL">왼쪽 앞머리</button>
+          <button data-hair="lockR">오른쪽 옆머리</button>
+          <button data-hair="lockL">왼쪽 옆머리</button>
+          <button data-hair="sideR">오른쪽 웨이브</button>
+          <button data-hair="sideL">왼쪽 웨이브</button>
+          <button data-hair="crown">정수리</button>
+          <button data-hair="nape">뒷머리</button>
+        </div>
+      </section>
+    </div>
+    <div class="view">
+      <div id="backgrounds" hidden role="group" aria-label="배경색">
+        <button data-bg="0" aria-label="살구빛" title="살구빛" aria-pressed="true"></button>
+        <button data-bg="1" aria-label="밤하늘" title="밤하늘" aria-pressed="false"></button>
+        <button data-bg="2" aria-label="그린 스크린" title="그린 스크린" aria-pressed="false"></button>
+        <button data-bg="3" aria-label="투명" title="투명" aria-pressed="false"></button>
+      </div>
+      <button id="palette" title="배경 바꾸기  B" aria-label="배경 바꾸기" aria-expanded="false"><svg><use href="#paint"/></svg></button>
+      <div class="zooms"><button id="larger" title="확대  +" aria-label="확대"><svg><use href="#plus"/></svg></button><button id="smaller" title="축소  −" aria-label="축소"><svg><use href="#minus"/></svg></button></div>
+    </div>
+  </aside>
+  <button id="back" aria-label="메뉴 표시" title="메뉴 표시  H" hidden><svg><use href="#min"/></svg></button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="how">
+    <button id="dismiss" aria-label="닫기"><svg><use href="#close"/></svg></button>
+    <h2>여울과 놀아보기</h2>
+    <p>마우스나 손가락을 움직이면 고개를 돌려 바라봐요. 머리를 톡 눌러 보세요.</p>
+    <dl><dt>T</dt><dd>좌우 회전 한 번 보기 또는 멈추기</dd><dt>L</dt><dd>머리카락과 머리핀을 한 겹씩 표시하거나 숨기기</dd><dt>1 – 5</dt><dd>표정 바꾸기</dd><dt>C</dt><dd>카메라로 얼굴과 표정 따라 하기</dd><dt>M</dt><dd>목소리 크기에 맞춰 입 움직이기</dd><dt>S</dt><dd>배경 없는 PNG로 저장</dd><dt>H</dt><dd>메뉴 숨기기 또는 표시</dd><dt>B</dt><dd>배경 바꾸기</dd><dt>+ / −</dt><dd>확대 또는 축소</dd></dl>
+    <p class="fine">카메라와 마이크는 버튼을 눌러 허용할 때만 켜져요. 영상과 소리는 이 기기에서만 처리됩니다. 두 기능을 함께 켜면 입은 마이크 소리를 따라가요.</p>
+  </dialog>
+  <script src="art/model.js"></script>
+  <script src="web/motion.js"></script>
+  <script src="web/face.js"></script>
+  <script src="web/hair.js"></script>
+  <script src="web/rig.js"></script>
+  <script src="web/webgl.js"></script>
+  <script src="web/software.js"></script>
+  <script src="web/scene.js"></script>
+  <script src="web/tracking.js"></script>
+  <script src="web/studio.js"></script>
+</body>
+</html>
