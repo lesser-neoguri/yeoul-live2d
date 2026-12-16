@@ -34,15 +34,35 @@
     const values = Object.fromEntries(shapes.map(c => [c.categoryName, c.score]));
     const clamp = (n, min = 0) => Math.max(min, Math.min(1, n));
     const open = blink => 1 - clamp((blink - 0.10) / 0.60);
+    // Optional blendshapes can be absent on older trackers. A small dead
+    // zone keeps the painted resting expression steady around neutral.
+    const score = key => values[key] ?? 0;
+    const signed = (v, range) => Math.sign(v) * clamp((Math.abs(v) - .06) / range);
+    const brow = side => signed(.55 * score('browInnerUp') +
+      .75 * score('browOuterUp' + side) - score('browDown' + side), .55);
+    const corner = side => signed(score('mouthSmile' + side) - score('mouthFrown' + side), .68);
     const pose = {
       x: clamp(-Math.atan2(m[8], m[10]) / 0.55, -1),
       y: clamp(-Math.atan2(m[9], Math.hypot(m[8], m[10])) / 0.45, -1),
       roll: clamp(Math.atan2(m[1], m[0]) / 0.5, -1),
       eyeL: open(values.eyeBlinkLeft),
       eyeR: open(values.eyeBlinkRight),
+      browL: brow('Left'),
+      browR: brow('Right'),
       mouth: clamp((values.jawOpen - 0.025) / 0.53),
       smile: clamp((values.mouthSmileLeft + values.mouthSmileRight - 0.12) / 1.38),
+      cornerL: corner('Left'),
+      cornerR: corner('Right'),
+      pucker: clamp((Math.max(score('mouthPucker'), score('mouthFunnel')) - .08) / .68),
     };
+    // In mirror view the left eye looking inward and the right looking
+    // outward both move the irises to screen right. Y increases downward.
+    if (shapes.some(c => c.categoryName.startsWith('eyeLook'))) {
+      pose.gazeX = signed((score('eyeLookInLeft') + score('eyeLookOutRight') -
+        score('eyeLookOutLeft') - score('eyeLookInRight')) / 2, .43);
+      pose.gazeY = signed((score('eyeLookDownLeft') + score('eyeLookDownRight') -
+        score('eyeLookUpLeft') - score('eyeLookUpRight')) / 2, .43);
+    }
     return Object.values(pose).every(Number.isFinite) ? pose : null;
   }
 

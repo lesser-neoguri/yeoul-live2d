@@ -48,6 +48,7 @@
       const st=Math.sin(tilt),ct=Math.cos(tilt);
       const arc=10*sy;
       const px=535+e.sway*10,py=741-e.breath*1.65;
+      const round=Math.max(e.pucker??0,e.shock??0);
       for(const m of this.meshes){
         const {vertices:v,base}=m,body=m.name==='body',ear=m.name==='earL'?-1:m.name==='earR'?1:0;
         for(let i=0; i<base.length;i+=4){
@@ -71,18 +72,28 @@
               const z=186-X*X/540-.00045*Y*Y;
               tx=X*(cy-1)+(z*cp-Y*sp)*sy;
               ty=Y*(cp-1)+z*sp;
+              // Curve each lip corner independently, fading the displacement
+              // to zero before the nose, cheek marks and lower texture edge.
+              const lip=x-533-6*a, corner=lip<0?e.cornerL:e.cornerR;
+              if((corner||round) && y>638 && Math.abs(lip)<70){
+                const weight=smooth((y-638)/29)*smooth((730-y)/32)*smooth((70-Math.abs(lip))/23);
+                const lift=(corner??0)*(corner>0?5:13)*Math.min(1,(lip/44)**2);
+                const oval=round*(4+6*e.mouth)*(smooth(Math.abs(lip)/22)-.5)*smooth((707-y)/21);
+                ty+=(oval-lift)*weight;
+              }
             }else{
               // A contour is a moving tangent, not a fixed point on the
               // face. Keep the cheek width, swing the chin round the neck.
               const chin=smooth((Y-15)/210), z=155-36*chin-.0016*X*X;
               tx=(24+57*chin)*sy/.523-X*.045*a*a-Y*sp*sy*.65;
-              ty=Y*(cp-1)+z*sp-3*chin*a*a;
+              // The jaw and its cast shadow share the same opening curve.
+              ty=Y*(cp-1)+z*sp-3*chin*a*a+8*e.mouth*smooth((y-640)/135);
             }
             dx=.9972*(tx+.075*ty);
             dy=.9972*(ty-.075*tx);
           }else{
             const spring=e.strands?.[m.name]??(m.name.startsWith('fringe')?e.fringe:e.hair);
-            [dx,dy]=YeHair.project(m.name,x,y,a,b,sy,cy,sp,cp,spring);
+            [dx,dy]=YeHair.project(m.name,x,y,a,b,sy,cy,sp,cp,spring,e.midStrands?.[m.name]);
           }
           if(ear){
             const hx=ear<0?290:726,hy=ear<0?275:270;

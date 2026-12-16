@@ -1,5 +1,13 @@
 # 여울 · Yeoul
 
+## 원화 한 장으로 Live2D 만들기 · Studio 52
+
+Windows에서 파츠와 깊이를 분리하고 얼굴·머리카락·옷에 리깅을 적용해 실행 모델을 만듭니다. RTX 5080 사용자는 [설치와 첫 모델 만들기](docs/RTX-5080.md)를 따라 설치한 뒤 **Yeoul5080.cmd**를 실행하세요. 처음에는 포함된 `art/yeoul.png`로 확인할 수 있습니다. 모델 가중치와 개인 테스트 원화는 별도입니다.
+
+[처음 받았다면](START-HERE.md) · [Claude 인수인계](CLAUDE.md) · [버전별 변경 이유와 실패 사례](docs/HISTORY.md) · [검증 수치와 해시](docs/validation-51.json) · [선택 모델과 세부 기능](docs/LOCAL-AUTOMATION.md)
+
+## 기본 데모
+
 살구빛 단발과 작은 꽃핀을 한 여우 캐릭터입니다. 브라우저에서 마우스나 얼굴 움직임을 따라 고개를 돌립니다. 같은 원화로 만든 Live2D 모델과 편집용 레이어도 제공합니다.
 
 <p align="center">
@@ -7,7 +15,17 @@
   <img src="docs/hair.png" width="460" alt="머리카락 11개와 꽃핀 1개의 위치와 모양">
 </p>
 
-## 바로 실행하기
+## 이 작업본에서 사용하기
+
+Windows에서 [YeoulStudio.cmd](YeoulStudio.cmd)를 더블클릭하면 [아바타 만들기](http://127.0.0.1:8765/create)가 열립니다. `npm start`로 실행했다면 여울 화면 위쪽에서 **아바타 만들기**를 누르세요.
+
+- **AI 원화 생성**에서 설치한 Anima Base 1.0, Qwen Image 2.1 Turbo, MiniMax H3 Image 중 하나를 고르고 외모와 의상을 설명합니다. **원화만 먼저 만들기**로 확인하거나 바로 Live2D까지 만듭니다.
+- **이미지 불러오기**에서는 이미 가지고 있는 원화 한 장으로 시작합니다. 배경 처리, 부위 분리, 리깅, 동작 영상 제작을 이 PC에서 실행합니다.
+- **제작 기록**에서 원화와 결과 영상을 다시 확인하고 Live2D 모델, PSD와 파츠, 편집 초안을 받습니다. 자동 생성 파일은 기존 여울 모델과 별도 폴더에 저장됩니다.
+
+모델과 실행 환경은 Git에 포함하지 않습니다. 설치 방법과 결과물의 차이는 [Windows 로컬 자동화 안내](docs/LOCAL-AUTOMATION.md)에 정리했습니다.
+
+## 공개 버전 v5.0.0 실행하기
 
 [**Yeoul.html 다운로드**](https://github.com/lesser-neoguri/yeoul-live2d/releases/download/v5.0.0/Yeoul.html) · [**v5.0.0 전체 파일**](https://github.com/lesser-neoguri/yeoul-live2d/releases/tag/v5.0.0)
 

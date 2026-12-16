@@ -18,8 +18,12 @@
     pin:     null
   };
   const front=Object.keys(parts).slice(1);
+  // The cheek locks and outer waves have two flexible segments. Match
+  // native/export.py's weights, including the overlap between the bends.
+  const twoStage=new Set(['sideL','sideR','lockL','lockR']);
+  const midWeight=.46;
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-  function project(name,x,y,a,b,sy,cy,sp,cp,spring){
+  function project(name,x,y,a,b,sy,cy,sp,cp,spring,mid){
     const u=x-522,d=Math.abs(u),side=a*u/350;
     // Keep the lighter silhouette of the short bob. A little depth at
     // the crown carries the roots with the face without pulling the rim.
@@ -40,11 +44,17 @@
     const part=parts[name];
     if(part){
       const [start,end,depth,travel]=part;
-      const free=smooth((y-start)/(end-start));
-      dx+=free*(depth*sy+travel*spring);
-      dy+=free*(depth*sp+spring*travel*(name==='curl'?-.18:.11*u/300));
+      const t=(y-start)/(end-start),free=smooth(t);
+      let bend=free*spring;
+      if(mid!=null && twoStage.has(name)){
+        // 'spring' is the total tip excursion, including the first bend.
+        const tip=smooth((t-.32)/.68);
+        bend=tip*spring+midWeight*(smooth(t/.66)-tip)*mid;
+      }
+      dx+=free*depth*sy+travel*bend;
+      dy+=free*depth*sp+travel*bend*(name==='curl'?-.18:.11*u/300);
     }
     return [dx,dy];
   }
-  globalThis.YeHair={parts,front,project};
+  globalThis.YeHair={parts,front,project,twoStage,midWeight};
 })();

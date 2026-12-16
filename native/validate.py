@@ -24,11 +24,14 @@ HAIR = {
     'ParamHairFrontR':('fringeR',), 'ParamHairForelock':('forelock',),
     'ParamHairCurl':('curl',),
 }
+MIDS = {'ParamHairSideMidL':'ParamHairSideL', 'ParamHairSideMidR':'ParamHairSideR',
+        'ParamHairLockMidL':'ParamHairLockL', 'ParamHairLockMidR':'ParamHairLockR'}
+SPRINGS = {**HAIR, **{mid:HAIR[tip] for mid,tip in MIDS.items()}}
 FRONT = 'crown sideL sideR lockL lockR fringeL fringeC fringeR forelock curl pin'.split()
 
 
 def spring_pose(amount):
-    return {name:amount for name in HAIR}
+    return {name:amount for name in SPRINGS}
 
 
 def data(rel):
@@ -41,16 +44,17 @@ def aligned(n,align):
 
 
 class Runtime:
-    def __init__(self,lib):
+    def __init__(self,lib,manifest_path=None):
         self.lib = core = c.CDLL(str(Path(lib).resolve()))
         def fun(name,typ,*args):
             f = getattr(core,'csm'+name)
             f.restype = typ
             f.argtypes = [ptr,*args]
             return f
-        manifest = data('Yeoul.model3.json')
+        manifest_path = Path(manifest_path) if manifest_path else DIR/'Yeoul.model3.json'
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8-sig'))
         self.refs = refs = manifest['FileReferences']
-        blob = (DIR/refs['Moc']).read_bytes()
+        blob = (manifest_path.parent/refs['Moc']).read_bytes()
         self.mbuf,mem = aligned(len(blob),64)
         c.memmove(mem,blob,len(blob))
         assert fun('HasMocConsistency',inte,c.c_uint)(mem,len(blob)) == 1, 'Invalid moc3'
@@ -78,6 +82,8 @@ class Runtime:
         self.high = arr('ParameterMaximumValues',count)
         self.opacity = arr('DrawableOpacities',nd)
         self.order = arr('DrawableRenderOrders',nd,inte)
+        self.flags = arr('DrawableConstantFlags',nd,c.c_ubyte)
+        self.texture_indices = arr('DrawableTextureIndices',nd,inte)
         def arrays(kind, count_name, dtype, cols=1):
             sizes = arr('Drawable'+count_name+'Counts',nd,inte)
             contents = get('Drawable'+kind,cp(cp(dtype)))
@@ -176,16 +182,76 @@ class Runtime:
         # Independent impulses must never translate the scalp, eyelids,
         # flower pin or neighboring meshes.
         motion={}
-        for param,targets in HAIR.items():
+        for param,targets in SPRINGS.items():
             self.pose({param:1})
             moved={name:float(np.max(np.abs(delta(name)))) for name in layers}
             assert {name for name,m in moved.items() if m>.002}==set(targets),(param,moved)
             for name in targets:
-                motion[name]=round(moved[name],2)
+                motion[param]=round(moved[name],2)
                 assert 0<moved[name]<30,(param,name,moved[name])
+        # The first joint must move the middle of a long lock more than
+        # the second one, while opposite forces yield an S-shaped bend.
+        for mid,tip in MIDS.items():
+            name,=HAIR[tip]
+            y=base[name][:,1]
+            root=y<y.min()+20
+            middle=np.abs(y-(y.min()+.55*np.ptp(y)))<10
+            end=y>y.max()-10
+            self.pose({mid:1,tip:-1})
+            dx=delta(name)[:,0]
+            assert np.max(abs(dx[root]))<.002 and dx[middle].min()>1 and dx[end].max()<0, name
+            self.pose({mid:1,tip:1})
+            dx=delta(name)[:,0]
+            assert np.max(abs(dx[root]))<.002 and 12<dx[end].max()<20, name
         print(f'Skull checks: max displacement per yaw step {step:.2f}px, '
               f'hair/ear influence on face {leak:.6f}px')
         print('Independent spring travel in px:',motion)
+
+    def check_expressions(self):
+        def xy(name):
+            return self.xy[self.names.index('Mesh_'+name)]*[1024,-1024]
+        def alpha(name):
+            return self.opacity[self.names.index('Mesh_'+name)]
+        # Sample the eye handoff where both lash textures used to linger.
+        for side,other in [('L','R'),('R','L')]:
+            u=self.uv[self.names.index('Mesh_white'+other)][:,0]
+            center=u==u[np.argmin(abs(u-u.mean()))]
+            previous=0
+            for opening in np.linspace(0,1,101):
+                self.pose({'ParamEye'+side+'Open':opening})
+                lash=alpha('lash'+other)
+                assert np.isclose(lash+alpha('blink'+other),1)
+                assert np.isclose(lash,alpha('white'+other)) and np.isclose(lash,alpha('iris'+other))
+                height=np.ptp(xy('white'+other)[center,1])
+                assert height+.002>=previous
+                previous=height
+                if np.isclose(opening,.14):
+                    assert 0<height<5, ('iris mask too wide during blink',height)
+                if opening<=.12:
+                    assert lash<.001
+                if opening>=.16:
+                    assert lash>.999
+                assert alpha('lash'+side)==1
+        expressions={e['Name']:{p['Id']:p['Value'] for p in data(e['File'])['Parameters']}
+                     for e in self.refs['Expressions']}
+        self.pose(expressions['Wink'])
+        assert alpha('blinkR')==1 and alpha('whiteL')==1, 'Wink closes the screen-right eye'
+        self.pose(expressions['Surprise'])
+        assert alpha('mouthOpen')==1
+        rounded=np.ptp(xy('mouthOpen')[:,0])
+        self.pose(dict(ParamMouthOpenY=1))
+        ratio=rounded/np.ptp(xy('mouthOpen')[:,0])
+        assert .35<ratio<.55, ('surprise mouth width',ratio)
+        for yaw in (-30,0,30):
+            self.pose(dict(ParamAngleX=yaw))
+            base={k:xy(k) for k in ('jaw','shadow','nose','whiteL','whiteR')}
+            for opening in (.1,.5,1):
+                self.pose(dict(ParamAngleX=yaw,ParamMouthOpenY=opening))
+                drops=[np.max((xy(k)-base[k])[:,1]) for k in ('jaw','shadow')]
+                assert 6*opening<drops[0]<10*opening and abs(drops[0]-drops[1])<.1, drops
+                for k in ('nose','whiteL','whiteR'):
+                    assert np.max(abs(xy(k)-base[k]))<.002,k
+        print(f'Expression checks: eyelids, wink, surprise width {ratio:.2f}, jaw/shadow {drops[0]:.2f}px')
 
     def check_contacts(self):
         """Sample opaque texels to catch separated ears and exposed neck seams."""
@@ -323,6 +389,7 @@ class Runtime:
             other = 'L' if side=='R' else 'R'
             assert self.opacity[self.names.index('Mesh_white'+other)]==0
             assert self.opacity[self.names.index('Mesh_white'+side)]==1
+        self.check_expressions()
         self.check_skull()
         self.check_contacts()
         rng = np.random.default_rng(2048)
@@ -331,18 +398,22 @@ class Runtime:
             sweep.append(dict(spring_pose(swing),ParamAngleX=yaw, ParamAngleY=pitch, ParamAngleZ=roll,
                               ParamBodyAngleX=yaw/3, ParamBodyAngleZ=roll/3,
                               ParamEarTwitch=swing, ParamEarSwing=swing,ParamBreath=1))
-        # A 16-row orthogonal array covers every +/- combination of every
+        # An orthogonal array covers every +/- combination of every
         # pair of channels at each authored yaw and pitch, including opposing
         # ear forces. No individual mesh depends on more than two springs.
         static=len(sweep)
-        signals=['ParamEarSwing','ParamEarTwitch',*HAIR]
-        assert len(signals)<16
+        signals=['ParamEarSwing','ParamEarTwitch',*SPRINGS]
+        rows=1<<len(signals).bit_length()
         states=[{k:1 if bin(i&n).count('1')%2 else -1 for n,k in enumerate(signals,1)}
-                for i in range(16)]
+                for i in range(rows)]
         for yaw,pitch,state in product(np.linspace(-30,30,9),[-30,0,30],states):
             sweep.append(dict(state,ParamAngleX=yaw,ParamAngleY=pitch))
+        springs=len(sweep)-static
+        for yaw,form,opening in product((-30,0,30),(-1,-.45,0,1),(0,.05,.14,.5,1)):
+            sweep.append(dict(ParamAngleX=yaw,ParamMouthForm=form,ParamMouthOpenY=opening))
         frames=self.turn_samples()
-        print('Geometry sweep:',static,'static poses +',len(sweep)-static,'spring combinations +',
+        print('Geometry sweep:',static,'static poses +',springs,'spring combinations +',
+              len(sweep)-static-springs,'mouth keys +',
               len(frames),'Turn samples including endpoints')
         sweep.extend(frames)
         for pose in sweep:
@@ -372,7 +443,13 @@ class Runtime:
         assert sum(len(g['Vertices']) for g in groups)==meta['VertexCount']
         assert sum(len(g['Input']) for g in groups)==meta['TotalInputCount']
         assert sum(len(g['Output']) for g in groups)==meta['TotalOutputCount']
-        assert {p['Output'][0]['Destination']['Id'] for p in groups}==set(HAIR)|{'ParamEarSwing'}
+        ends={g['Output'][-1]['Destination']['Id']:g for g in groups}
+        assert set(ends)==set(HAIR)|{'ParamEarSwing'}
+        assert meta['TotalOutputCount']==len(SPRINGS)+1
+        for mid,tip in MIDS.items():
+            g=ends[tip]
+            assert len(g['Vertices'])==3
+            assert [(x['Destination']['Id'],x['VertexIndex']) for x in g['Output']]==[(mid,1),(tip,2)]
         response=set()
         for p in groups:
             assert sum(x['Weight'] for x in p['Input'])==100
@@ -383,6 +460,9 @@ class Runtime:
                 assert x['Source']['Id'] in ids
             for x in p['Output']:
                 assert x['Destination']['Id'] in ids and 0<x['VertexIndex']<len(p['Vertices'])
+                assert x['Scale']>0 and x['Weight']==100
+                v=p['Vertices'][x['VertexIndex']]
+                assert v['Radius']>0 and 0<v['Delay']<=1 and 0<v['Mobility']<=1
         assert len(response)==len(groups)
         print('Purism Core OK:',len(self.names),'drawables,',len(self.ids),'active parameters,',
               sum(map(len,self.idx)),'triangles,',len(sweep),'poses, expressions, motion and physics bindings')
@@ -417,13 +497,15 @@ class Runtime:
         if springs:
             tests = [spring_pose(v) for v in (-1,0,1)]
             tests += [dict(spring_pose(-1),ParamAngleX=-30,ParamAngleY=30)]
-            tests += [dict({k:(-1)**i*v for i,k in enumerate(HAIR)},ParamAngleX=x)
+            tests += [dict({k:(-1)**i*v for i,k in enumerate(SPRINGS)},ParamAngleX=x)
                       for x,v in [(0,-1),(30,1)]]
         if seams:
             tests=[]
             for x,y,v in product([-30,0,30],[-30,0,30],[-1,1]):
                 opposite={k:(-1)**i*v for i,k in enumerate(HAIR)}
-                for values in (opposite,spring_pose(v)):
+                same={mid:opposite[tip] for mid,tip in MIDS.items()}
+                reverse={mid:-value for mid,value in same.items()}
+                for values in (dict(opposite,**same),spring_pose(v),dict(opposite,**reverse)):
                     tests.append(dict(values,ParamAngleX=x,ParamAngleY=y))
         if hair:
             groups=[['nape','crown'],['sideL','sideR'],['lockL','lockR'],
@@ -448,7 +530,7 @@ if __name__=='__main__':
     views.add_argument('--turn',action='store_true',help='Render a pure turn and nod without eye tracking')
     views.add_argument('--hair',action='store_true',help='Show the individual hair mesh groups')
     views.add_argument('--springs',action='store_true',help='Check the limits of each hair pendulum')
-    views.add_argument('--seams',action='store_true',help='Test 36 rendered poses for internal alpha holes')
+    views.add_argument('--seams',action='store_true',help='Test 54 rendered poses for internal alpha holes')
     args = parser.parse_args()
     if args.seams and args.render:
         parser.error('--seams checks rendered pixels directly, omit --render')

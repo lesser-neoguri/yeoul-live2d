@@ -1,0 +1,12 @@
+# Windows, Python 3.12. Keep this separate from tools/requirements-auto.txt.
+# generate-portrait.py shares torch, torchvision and accelerate from the
+# existing .local/seethrough-venv to avoid downloading another CUDA runtime.
+# uv venv .local/image-venv --python 3.12
+# uv pip install --python .local/image-venv/Scripts/python.exe -r tools/requirements-image.txt
+diffusers==0.43.0
+transformers==5.27.1
+numpy==2.2.6
+pillow==13.0.0
+huggingface-hub==2.7.0
+safetensors==0.8.0
+tokenizers==0.23.3

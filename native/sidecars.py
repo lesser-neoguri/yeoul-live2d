@@ -18,38 +18,53 @@ HAIR = {
     'curl':     ('HairCurl',    .94,.71, 4.8,1.68),
 }
 
+# Each long piece has a second, distinct bend along the same pendulum.
+MID_HAIR = {
+    'sideL':'HairSideMidL', 'sideR':'HairSideMidR',
+    'lockL':'HairLockMidL', 'lockR':'HairLockMidR',
+}
+
 
 def physics():
     settings, labels = [], []
-    chains = [*HAIR.values(), ('EarSwing', .68, .58, 5.0, 1.7)]
-    for i,(dest,delay,mobility,radius,scale) in enumerate(chains):
+    chains = dict(HAIR,ears=('EarSwing', .68, .58, 5.0, 1.7))
+    for i,(piece,(dest,delay,mobility,radius,scale)) in enumerate(chains.items()):
         name = 'PhysicsSetting'+str(i+1)
         labels.append({'Id':name, 'Name':dest})
         axis = [('AngleX','X',55), ('AngleY','Y',10), ('AngleZ','Angle',35)]
         inp = [dict(Source=dict(Target='Parameter',Id='Param'+param), Type=t,
                     Weight=w, Reflect=True) for param,t,w in axis]
-        out = [dict(Destination=dict(Target='Parameter',Id='Param'+dest),
-                    VertexIndex=1, Scale=scale, Weight=100, Type='Angle', Reflect=False)]
-        vertices = [
-            dict(Position=dict(X=0,Y=0),Mobility=1,Delay=1,Acceleration=1,Radius=0),
-            dict(Position=dict(X=0,Y=radius),Mobility=mobility,Delay=delay,
-                 Acceleration=1.34,Radius=radius)]
+        out = []
+        vertices = [dict(Position=dict(X=0,Y=0),Mobility=1,Delay=1,Acceleration=1,Radius=0)]
+        def link(channel,length,lag,freedom,gain):
+            y=vertices[-1]['Position']['Y']+length
+            out.append(dict(Destination=dict(Target='Parameter',Id='Param'+channel),
+                            VertexIndex=len(vertices), Scale=gain, Weight=100,
+                            Type='Angle', Reflect=False))
+            vertices.append(dict(Position=dict(X=0,Y=y),Mobility=freedom,Delay=lag,
+                                 Acceleration=1.34,Radius=length))
+        if piece in MID_HAIR:
+            link(MID_HAIR[piece],radius*.56,delay*.88,mobility*.90,scale*.85)
+            link(dest,radius*.44,delay,mobility,scale)
+        else:
+            link(dest,radius,delay,mobility,scale)
         norm = dict(Position=dict(Minimum=-6, Maximum=6, Default=0),
                     Angle=dict(Minimum=-20, Maximum=20, Default=0))
         settings.append(dict(Id=name,Input=inp,Output=out,Vertices=vertices,Normalization=norm))
     n = len(settings)
-    meta = dict(PhysicsSettingCount=n,TotalInputCount=n*3,TotalOutputCount=n,
-                VertexCount=2*n,Fps=60,PhysicsDictionary=labels,
+    meta = dict(PhysicsSettingCount=n,TotalInputCount=n*3,
+                TotalOutputCount=sum(len(g['Output']) for g in settings),
+                VertexCount=sum(len(g['Vertices']) for g in settings),Fps=60,PhysicsDictionary=labels,
                 EffectiveForces=dict(Gravity=dict(X=0,Y=-1),Wind=dict(X=0,Y=0)))
     return dict(Version=3,Meta=meta,PhysicsSettings=settings)
 
 
 EXPS = {
     'Joy': dict(MouthForm=1,EyeLOpen=0,EyeROpen=0,BrowLY=.48,BrowRY=.48,Cheek=.6),
-    'Wink': dict(EyeROpen=0, MouthForm=.85, Cheek=.72,BrowRY=.55,EarTwitch=.52),
+    'Wink': dict(EyeLOpen=0, MouthForm=.85, Cheek=.72,BrowLY=.55,EarTwitch=.52),
     'Shy': dict(MouthForm=-.32,EyeBallX=-.68,EyeBallY=-.45,Cheek=1,
                 BrowLAngle=.8,BrowRAngle=.8,EarTwitch=.88),
-    'Surprise': dict(EyeLOpen=1.2,EyeROpen=1.2,MouthOpenY=.63,MouthForm=-.55,
+    'Surprise': dict(EyeLOpen=1.2,EyeROpen=1.2,MouthOpenY=.72,MouthForm=-1,
                      BrowLY=.87,BrowRY=.87,EarTwitch=-.8),
 }
 
@@ -110,7 +125,8 @@ def save_sidecars(out,params,layers,size):
     def write(filename,obj):
         path = out / filename
         path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        with path.open('w',encoding='utf-8',newline='\n') as f:
+            f.write(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
     def group(k):
         if k.startswith(('Hair','Ear')):
             return 'EarsHair'

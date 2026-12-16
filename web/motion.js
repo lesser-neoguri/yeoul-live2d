@@ -76,8 +76,8 @@
       const idleX=.28*glance(2.6,1.45)-.24*glance(8.3,1.86);
       const idleY=.12*glance(2.6,1.45)-.09*glance(8.3,1.86);
       const w=pointer?smooth((5.5-pointer.age)/1.65):0;
-      const x=cam?cam.x:mix(idleX,pointer?.x||0,w);
-      const y=cam?cam.y:mix(idleY,pointer?.y||0,w);
+      const x=cam?(cam.gazeX??cam.x):mix(idleX,pointer?.x||0,w);
+      const y=cam?(cam.gazeY??cam.y):mix(idleY,pointer?.y||0,w);
       const flick=(z)=>Math.exp(-z*5)*Math.sin(z*19);
       const bounce=flick(this.age)*e.bounce+flick(this.patAge);
       const headX=cam?clamp(cam.x*1.12):mix(idleX*.042,1.1*(pointer?.x||0),w);
@@ -88,12 +88,22 @@
       // The neck and shoulders share the turn. Only free strands and ears lag.
       const sway=turn*.68+roll*.32;
       const lag=clamp(-.093*this.v.turn-.165*this.v.roll);
-      const strands={};
+      const strands={},midStrands={};
       for(const [name,part] of Object.entries(YeHair.parts)){
         if(!part)continue;
         const side=name.endsWith('L')?-1:name.endsWith('R')?1:0;
         const target=clamp(lag-.025*side*this.v.nod);
-        strands[name]=clamp(this.spring('strand_'+name,target,part[4],part[5],dt));
+        if(YeHair.twoStage.has(name)){
+          // Speed drives the first bend, then a slower, damped tip follows it.
+          // Neither signal feeds back into the neck or the attachment point.
+          const drive=clamp(-.19*this.v.turn-.24*this.v.roll-.055*side*this.v.nod);
+          const mid=clamp(this.spring('mid_'+name,drive,part[4],part[5],dt));
+          const tip=clamp(this.spring('strand_'+name,mid,part[4]*.58,.62,dt));
+          midStrands[name]=mid;
+          strands[name]=mix(tip,mid,YeHair.midWeight);
+        }else{
+          strands[name]=clamp(this.spring('strand_'+name,target,part[4],part[5],dt));
+        }
       }
       const twitch=(t,period)=>flick(t%period);
       const left=this.spring('earL',clamp(.29*lag-.16*nod+.27*e.shock-.58*pet-.4*e.shy-.55*bounce-.78*twitch(t+3.35,5.21)),24,.64,dt);
@@ -109,12 +119,18 @@
       const mouth=this.spring('mouth',speak!=null?clamp(speak,0,1):e.mouth*(.96+.04*Math.cos(t*4))+pet*.23,34,.84,dt);
       const lookX=this.follow('lookX',clamp(x-.6*e.shy),43,dt);
       const lookY=this.follow('lookY',clamp(y*.94+.46*e.shy),42,dt);
+      // Ease the tracked expression back to the preset on tracking loss.
+      // A microphone controls only opening, leaving lip shape independent.
+      const track=key=>this.follow(key,cam?.[key]??0,32,dt);
+      const smile=mix(e.smile,1,track('smile'));
       return {
-        ...e, turn,nod,roll,sway,strands,left,right,lookX,lookY,
+        ...e, turn,nod,roll,sway,strands,midStrands,left,right,lookX,lookY,
         hair:strands.sideL,fringe:strands.fringeC,
         breath:(Math.sin(t*1.52)+.15*Math.sin(t*3.04))/2.1,pet,
         eyeL:clamp(leftOpen*e.eyeL*(1-pet),0,1),eyeR:clamp(rightOpen*e.eyeR*(1-pet),0,1),
-        bright:Math.max(pet,e.bright),smile:Math.max(e.smile,cam?.smile||0,pet),
+        bright:Math.max(pet,e.bright),smile:Math.max(smile,pet),
+        browL:track('browL'),browR:track('browR'),
+        cornerL:track('cornerL'),cornerR:track('cornerR'),pucker:track('pucker'),
         blush:Math.max(e.blush,pet*.85),mouth:clamp(mouth,0,1),time:t
       }
     }

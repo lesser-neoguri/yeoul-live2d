@@ -24,6 +24,12 @@ header>div.tools,aside>*{pointer-events:auto}
 .brand span{display:block;font-size:10px;font-weight:750;letter-spacing:.25em;margin:3px 0 0 1px;line-height:1.15}
 [data-theme="1"] .brand{color:#fff6e6}
 .tools,.utilities,.view,.zooms,#backgrounds{display:flex;align-items:center;gap:10px}
+#createAvatar{background:#a84830;box-shadow:var(--shadow);color:white;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 17px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.025em}
+#createAvatar:hover{background:#8e3927}
+#createAvatar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8}
+@media(max-width:930px),(max-height:610px){#createAvatar{padding:0;width:40px;height:40px}#createAvatar span{display:none}}
+@media(max-width:400px){#createAvatar{width:35px;height:35px}.brand svg{display:none}}
+@media(max-width:340px){.brand{display:none}}
 .tools button,.view>button,.utilities>button,#back,.zooms,#backgrounds,#moods,#hairPanel{border:1px solid #fffefa;background:var(--paper);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:40px}
 .tools button,.view>button,.utilities>button,#back,.zooms button{width:46px;height:46px;border-radius:50%}
 .tools #turn,.tools #cam,.tools #mic{width:auto;border-radius:30px;gap:8px;padding:0 17px;font-size:14px;font-weight:700;letter-spacing:-.025em}

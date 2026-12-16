@@ -17,6 +17,23 @@ const result={facialTransformationMatrixes:[{data:matrix}],faceBlendshapes:[{cat
 let pose=read(result);
 assert.equal(pose.eyeL,0);assert.equal(pose.eyeR,1);assert.equal(pose.smile,1);assert(pose.x>0&&pose.y>0&&pose.roll>0&&pose.mouth>.5);
 assert.equal(read({facialTransformationMatrixes:[],faceBlendshapes:[]}),null);
+// Legacy frames have no gaze channel. Explicit zero gaze is different:
+// the irises should stay centred even while the head moves.
+assert.equal(pose.gazeX,undefined);
+const tracked = extra => {
+  const scores = {eyeBlinkLeft:0,eyeBlinkRight:0,mouthSmileLeft:0,mouthSmileRight:0,jawOpen:0,...extra};
+  const categories = Object.entries(scores).map(([categoryName,score])=>({categoryName,score}));
+  return read({...result,faceBlendshapes:[{categories}]});
+};
+const neutral = tracked({eyeLookInLeft:.04,browInnerUp:.03,mouthPucker:.05,mouthFrownRight:.02});
+for(const key of ['gazeX','gazeY','browL','browR','cornerL','cornerR','pucker'])assert(neutral[key]===0,key);
+const right = tracked({eyeLookInLeft:1,eyeLookOutRight:1,eyeLookUpLeft:1,eyeLookUpRight:1,
+  browOuterUpLeft:1,browDownRight:1,mouthSmileLeft:1,mouthFrownRight:1,mouthFunnel:1});
+assert.deepEqual([right.gazeX,right.gazeY,right.browL,right.browR,right.cornerL,right.cornerR,right.pucker],
+                 [1,-1,1,-1,1,-1,1]);
+const left = tracked({eyeLookInRight:1,eyeLookOutLeft:1,eyeLookDownLeft:1,eyeLookDownRight:1,mouthPucker:1});
+assert.deepEqual([left.gazeX,left.gazeY,left.pucker],[-1,1,1]);
+assert.equal(left.x,pose.x);assert.equal(left.mouth,0);
 console.log('Bundle and pose checks passed',pose);
 let worker,activation=0,ended=0,frame,priv,clock=0;
 const track={stop:()=>ended++},stream={getTracks:()=>[track],getVideoTracks:()=>[track]};

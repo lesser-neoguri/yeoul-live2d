@@ -1,0 +1,61 @@
+#tryStage {padding:8px 13px;color:#fff;background:#87462e}
+#tryStage:hover {background:#6b351f}
+#liveStage {padding:0;width:min(1080px,96vw);max-height:94dvh;overflow:auto}
+.liveLayout {display:grid;grid-template-columns:minmax(0,1fr) 338px}
+.liveSurface {position:relative;display:grid;place-items:center;background:#dde5ee;overflow:hidden}
+#liveCanvas {display:block;max-width:100%;width:min(100%,85dvh);height:auto;aspect-ratio:10/11;
+  cursor:grab;touch-action:none;user-select:none;outline-offset:-4px}
+#liveCanvas:active {cursor:grabbing}
+#liveMessage {position:absolute;inset:auto 18px 18px;margin:auto;text-align:center;border-radius:15px;
+  background:#292226db;color:white;font-size:14px;padding:13px 14px;pointer-events:none}
+#liveMessage:empty {display:none}
+.liveSettings {padding:23px 23px 18px;align-self:center}
+.liveSettings h2 {font-size:20px}
+.liveSettings .hint {display:block;font-size:13px;line-height:1.55;margin:7px 0}
+#liveClose {width:33px;height:33px;background:#fcf1e9}
+#liveControls {border:0;margin:0;padding:0;min-width:0;font-size:14px}
+#liveControls button:not(.primary) {font-size:13px;background:#f8f0ea;color:#774430;padding:7px 10px;border-radius:10px}
+#liveControls button[aria-pressed=true] {background:#87462e;color:white}
+#liveControls input, #liveControls select {accent-color:#ba4f2c;cursor:pointer}
+#liveControls input[type=range] {margin:0;width:100%;padding:0;min-width:0;min-height:25px}
+#liveControls select {border:1px solid var(--line);background:#fffefd;border-radius:10px;padding:8px 10px;max-width:176px}
+#liveControls .row {margin-top:12px;gap:10px}
+.liveViews {display:flex;gap:4px;border-top:1px solid var(--line);margin-top:14px;padding-top:15px}
+.liveViews button,.liveFace select {flex:1}
+#liveControls .liveCamera {display:grid;grid-template-columns:auto minmax(0,1fr) 78px}
+.liveActions {border-bottom:1px solid var(--line);padding-bottom:15px;flex-wrap:wrap}
+.liveActions label {display:flex;gap:4px;align-items:center;cursor:pointer;font-size:13px}
+.liveActions input {width:16px;height:16px;margin:0}
+.liveRange {display:grid;grid-template-columns:55px minmax(0,1fr) 28px;gap:12px;align-items:center;margin-top:11px}
+.liveRange output {text-align:right;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+#liveInspect, #livePose {margin:4px 0;padding:2px 0 5px;border-bottom:1px solid var(--line)}
+#liveInspect[open], #livePose[open] {padding-bottom:13px}
+#liveInspect summary, #livePose summary {color:var(--accent)}
+#liveInspect .liveActions {border:0;padding-bottom:0}
+#liveInspect .liveFace[hidden] {display:none}
+#liveInspectionTip {margin-bottom:0}
+#liveInspect select {min-width:0}
+#liveSwitches {display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:3px}
+#liveSwitches label {display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+#liveSwitches input {width:16px;height:16px;margin:0}
+#liveAxes output {font-size:13px;min-width:29px}
+#liveSave {width:100%;margin-top:17px}
+@media (min-width:761px) {
+  .liveSettings {max-height:93dvh;overflow:auto;scrollbar-width:thin;scrollbar-gutter:stable}
+}
+#liveApply {width:100%;margin-top:5px}
+@media (max-width:760px) {
+  #liveStage {width:min(510px,97vw)}
+  .liveLayout {display:flex;flex-direction:column}
+  .liveSettings {padding:16px 20px;width:100%}
+  .liveSurface {position:sticky;top:0;z-index:1}
+  #liveClose {position:fixed;top:5dvh;right:max(calc(50vw - 240px),6vw);z-index:2}
+  #liveCanvas {max-height:43dvh;width:auto}
+}
+@media (max-height:520px) and (min-width:620px) {
+  .liveLayout {display:grid;grid-template-columns:minmax(0,1fr) 300px}
+  .liveSurface {position:sticky;top:0;align-self:start}
+  #liveCanvas {width:100%;max-height:92dvh;object-fit:contain}
+  #liveClose {position:static}
+  #liveStage {width:96vw}
+}

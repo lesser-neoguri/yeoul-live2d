@@ -3,8 +3,8 @@
   "Meta": {
     "PhysicsSettingCount": 11,
     "TotalInputCount": 33,
-    "TotalOutputCount": 11,
-    "VertexCount": 22,
+    "TotalOutputCount": 15,
+    "VertexCount": 26,
     "Fps": 60,
     "PhysicsDictionary": [
       {
@@ -178,9 +178,20 @@
         {
           "Destination": {
             "Target": "Parameter",
-            "Id": "ParamHairSideL"
+            "Id": "ParamHairSideMidL"
           },
           "VertexIndex": 1,
+          "Scale": 1.768,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        },
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairSideL"
+          },
+          "VertexIndex": 2,
           "Scale": 2.08,
           "Weight": 100,
           "Type": "Angle",
@@ -201,12 +212,22 @@
         {
           "Position": {
             "X": 0,
+            "Y": 5.432
+          },
+          "Mobility": 0.621,
+          "Delay": 0.7215999999999999,
+          "Acceleration": 1.34,
+          "Radius": 5.432
+        },
+        {
+          "Position": {
+            "X": 0,
             "Y": 9.7
           },
           "Mobility": 0.69,
           "Delay": 0.82,
           "Acceleration": 1.34,
-          "Radius": 9.7
+          "Radius": 4.268
         }
       ],
       "Normalization": {
@@ -257,9 +278,20 @@
         {
           "Destination": {
             "Target": "Parameter",
-            "Id": "ParamHairSideR"
+            "Id": "ParamHairSideMidR"
           },
           "VertexIndex": 1,
+          "Scale": 1.785,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        },
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairSideR"
+          },
+          "VertexIndex": 2,
           "Scale": 2.1,
           "Weight": 100,
           "Type": "Angle",
@@ -280,12 +312,22 @@
         {
           "Position": {
             "X": 0,
+            "Y": 5.768000000000001
+          },
+          "Mobility": 0.6120000000000001,
+          "Delay": 0.7040000000000001,
+          "Acceleration": 1.34,
+          "Radius": 5.768000000000001
+        },
+        {
+          "Position": {
+            "X": 0,
             "Y": 10.3
           },
           "Mobility": 0.68,
           "Delay": 0.8,
           "Acceleration": 1.34,
-          "Radius": 10.3
+          "Radius": 4.532
         }
       ],
       "Normalization": {
@@ -336,9 +378,20 @@
         {
           "Destination": {
             "Target": "Parameter",
-            "Id": "ParamHairLockL"
+            "Id": "ParamHairLockMidL"
           },
           "VertexIndex": 1,
+          "Scale": 1.666,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        },
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairLockL"
+          },
+          "VertexIndex": 2,
           "Scale": 1.96,
           "Weight": 100,
           "Type": "Angle",
@@ -359,12 +412,22 @@
         {
           "Position": {
             "X": 0,
+            "Y": 4.928000000000001
+          },
+          "Mobility": 0.648,
+          "Delay": 0.6776,
+          "Acceleration": 1.34,
+          "Radius": 4.928000000000001
+        },
+        {
+          "Position": {
+            "X": 0,
             "Y": 8.8
           },
           "Mobility": 0.72,
           "Delay": 0.77,
           "Acceleration": 1.34,
-          "Radius": 8.8
+          "Radius": 3.8720000000000003
         }
       ],
       "Normalization": {
@@ -415,9 +478,20 @@
         {
           "Destination": {
             "Target": "Parameter",
-            "Id": "ParamHairLockR"
+            "Id": "ParamHairLockMidR"
           },
           "VertexIndex": 1,
+          "Scale": 1.649,
+          "Weight": 100,
+          "Type": "Angle",
+          "Reflect": false
+        },
+        {
+          "Destination": {
+            "Target": "Parameter",
+            "Id": "ParamHairLockR"
+          },
+          "VertexIndex": 2,
           "Scale": 1.94,
           "Weight": 100,
           "Type": "Angle",
@@ -438,12 +512,22 @@
         {
           "Position": {
             "X": 0,
+            "Y": 4.704000000000001
+          },
+          "Mobility": 0.657,
+          "Delay": 0.6952,
+          "Acceleration": 1.34,
+          "Radius": 4.704000000000001
+        },
+        {
+          "Position": {
+            "X": 0,
             "Y": 8.4
           },
           "Mobility": 0.73,
           "Delay": 0.79,
           "Acceleration": 1.34,
-          "Radius": 8.4
+          "Radius": 3.696
         }
       ],
       "Normalization": {

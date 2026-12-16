@@ -1,5 +1,6 @@
 # Dependencies and local configuration
 node_modules/
+.local/
 .venv/
 __pycache__/
 *.py[cod]
@@ -19,3 +20,8 @@ __pycache__/
 /Yeoul*.png
 /Yeoul*.mp4
 /Yeoul*.psd
+/LocalAuto/
+# Private reference-image studies and generated model exports
+/BlackRibbon-v8/
+/BlackRibbon-v9/
+/PinkMaid/

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffaf6">
+  <title>아바타 만들기 · 여울 스튜디오</title>
+  <link rel="stylesheet" href="/web/create.css">
+  <link rel="stylesheet" href="/web/portrait-stage.css">
+  <script defer src="/web/portrait-stage.js"></script>
+  <script defer src="/web/create.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3c.8 6.6 2.5 8.2 8 9-5.5.8-7.2 2.4-8 9-.8-6.6-2.5-8.2-8-9 5.5-.8 7.2-2.4 8-9ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 2 2 5-5 5 5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 3v12M7 8l5-5 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v6h6M3.4 10a9 9 0 1 1 1 7M12 7v5l3 2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m6 0h8M3 17h10m6 0h2"/><circle cx="10" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m13 5V4h-5M3 15v5h5m13-5v5h-5"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h.01M16 16h.01M8 16h.01M16 8h.01M12 12h.01" stroke-width="3"/></symbol>
+  </svg>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="/" title="여울 뷰어로 이동">
+        <svg viewBox="0 0 56 56" fill="none" stroke="none" aria-hidden="true">
+          <path d="M9 25C6 17 7 8 10 5c6 1 12 5 15 9 3-.5 5-.5 8 0 4-5 9-8 14-9 3 5 2 15 0 20l4 7-4 .5 4 2c-3 8-15 15-23 15S8 43 5 35l4-2L5 32Z" fill="#e5795b"/>
+          <path d="M12 19c-1-3-1-7-.2-9l7 6m25 3c1-3 1-7 .2-9l-7 6" fill="#ffdab9"/>
+          <path d="M10 34c8-6 15 0 18 3 3-4 11-8 18-3-3 7-13 12-18 12s-15-5-18-12Z" fill="#fff7e5"/>
+          <path d="M25 35q3-2 6 0-2.5 5-6 0" fill="#823d32"/>
+          <path d="M14 29q3-4 6 0m16 0q3-4 6 0" stroke="#743d34" stroke-width="2.5"/>
+          <path d="M34 17q5 1 7-4 1 5 6 6-6 2-7 6-1-5-6-8" fill="#fff6ca"/>
+        </svg>
+        여울 <span>스튜디오</span>
+      </a>
+      <nav>
+        <span class="status" id="connection">연결 중</span>
+        <button id="showHistory"><svg><use href="#history"/></svg>제작 기록</button>
+        <a href="/" class="viewer">여울 보기 <svg><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="settings" aria-labelledby="heading">
+      <div class="row">
+        <h1 id="heading">아바타 만들기</h1>
+        <button id="new" title="새로 만들기" hidden><svg><use href="#add"/></svg>새 작업</button>
+      </div>
+      <p class="intro">원화 한 장이나 캐릭터 설명으로 시작하세요. 로컬에서 파츠 분리부터 표정 24종과 몸동작까지 자동으로 만듭니다.</p>
+      <div class="switch" role="group" aria-label="입력 방식">
+        <button data-mode="prompt" aria-pressed="true"><svg><use href="#spark"/></svg>AI 원화 생성</button>
+        <button data-mode="upload" aria-pressed="false"><svg><use href="#image"/></svg>이미지 불러오기</button>
+      </div>
+      <div id="fromPrompt">
+        <div class="option engine">
+          <label for="generator">생성 모델</label>
+          <select id="generator">
+            <option value="qwen">Qwen Image 2.1 Turbo</option>
+            <option value="h3">MiniMax H3 Image</option>
+            <option value="anima">Anima Base 1.0</option>
+          </select>
+        </div>
+        <div id="loraSettings" hidden>
+          <div class="row">
+            <label for="lora">LoRA <small>선택 사항</small></label>
+            <button id="loraImport" type="button"><svg><use href="#add"/></svg>파일 가져오기</button>
+            <input id="loraFile" type="file" accept=".safetensors" hidden>
+          </div>
+          <select id="lora" aria-describedby="loraHint"><option value="">적용 안 함</option></select>
+          <div id="loraEdit" hidden>
+            <div class="row"><label for="loraStrength">적용 강도</label><output id="strengthValue" for="loraStrength">0.80</output></div>
+            <input id="loraStrength" type="range" min="0.05" max="1.50" step="0.05" value="0.8">
+            <label for="loraTrigger">트리거 단어</label>
+            <input id="loraTrigger" type="text" maxlength="160" spellcheck="false" placeholder="필요한 경우에만 입력">
+          </div>
+          <p class="hint" id="loraHint" role="status"></p>
+          <div id="loraLinks"></div>
+        </div>
+        <p class="hint" id="h3Tip" hidden>한국어 설명에서 색상과 장식 등을 찾아 영어 힌트를 덧붙입니다.</p>
+        <div class="row label"><label for="prompt">캐릭터 설명</label><small id="charCount">0 / 800</small></div>
+        <textarea id="prompt" rows="4" maxlength="800" spellcheck="false" placeholder="머리 모양, 눈동자 색, 의상과 분위기를 묘사해 주세요."></textarea>
+        <div class="examples">
+          <small>예시</small>
+          <button data-example="0">별빛 단발</button><button data-example="1">달빛 기사</button><button data-example="2">벚꽃 여우</button>
+        </div>
+      </div>
+      <div id="fromUpload" hidden>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button id="drop">
+          <svg><use href="#upload"/></svg><strong id="fileName">클릭하거나 이미지를 놓으세요</strong>
+          <small>PNG · JPG · WebP &nbsp; / &nbsp; 최대 20 MB</small>
+        </button>
+        <p class="hint">두 눈과 입이 보이는 정면 상반신 그림이 좋아요. 배경은 투명하거나 단색이 좋고, 캐릭터를 가리는 포인터나 자막은 미리 지워 주세요.</p>
+      </div>
+      <div id="wardrobe" hidden>
+        <div class="option">
+          <label for="dress">키와 체형에 맞춰 옷 만들기</label>
+          <input id="dress" type="checkbox" aria-controls="dressFields" aria-describedby="fitHint">
+        </div>
+        <p class="hint" id="fitHint"></p>
+        <div id="dressFields" hidden>
+          <div class="proportions">
+            <label for="height">키 <small>cm</small>
+              <input type="number" id="height" inputmode="numeric" min="145" max="205" step="1" value="168" required>
+            </label>
+            <label for="bodyType">체형
+              <select id="bodyType">
+                <option value="slim">슬림</option>
+                <option value="balanced" selected>균형</option>
+                <option value="athletic">넓은 어깨</option>
+                <option value="soft">풍성한 체형</option>
+              </select>
+            </label>
+          </div>
+          <div class="row label"><label for="outfit">입힐 의상</label><small id="outfitCount">0 / 500</small></div>
+          <textarea id="outfit" rows="3" maxlength="500" spellcheck="false" required placeholder="색상, 소재와 디자인을 입력하거나 아래 예시를 골라 주세요."></textarea>
+          <div class="examples" role="group" aria-label="의상 예시">
+            <button data-style="uniform">항해사</button>
+            <button data-style="casual">캐주얼</button>
+            <button data-style="formal">정장</button>
+          </div>
+          <button class="secondary" id="redress" hidden>저장한 기본 몸에 새 옷 입히기</button>
+        </div>
+      </div>
+      <div class="row label"><span>분리 해상도</span><small>캔버스 기준</small></div>
+      <div class="quality" id="resolution" role="group" aria-label="분리 해상도">
+        <button data-size="1024" aria-pressed="false">빠르게 <small>1024 px</small></button>
+        <button data-size="1280" aria-pressed="true">균형 <small>1280 px</small></button>
+        <button data-size="1536" aria-pressed="false">정밀하게 <small>1536 px</small></button>
+      </div>
+      <div class="hair-power">
+        <div class="row label"><label for="hairPower">머리카락 흔들림</label><output id="hairPowerLabel" for="hairPower">강하게 · 60</output></div>
+        <input id="hairPower" type="range" min="0" max="100" step="1" value="60" aria-describedby="hairHelp">
+        <div class="hairPresets" role="group" aria-label="머리카락 강도 선택">
+          <button data-power="0" aria-pressed="false">기존</button>
+          <button data-power="60" aria-pressed="true">강하게</button>
+          <button data-power="100" aria-pressed="false">매우 과하게</button>
+        </div>
+        <p class="hint" id="hairHelp">새로 만들거나 저장한 파츠를 업데이트할 때 적용돼요. 100에서는 머리끝이 어깨나 팔을 크게 가로지를 수 있어요.</p>
+      </div>
+      <details id="physics" hidden>
+        <summary><svg><use href="#tune"/></svg>움직임과 선 조절 <small id="modified"></small><svg><use href="#down"/></svg></summary>
+        <div id="parameters"></div>
+        <div class="row"><small>새 모델과 파츠 업데이트에 적용돼요.</small><button id="defaults" type="button">기본값</button></div>
+      </details>
+      <details id="options">
+        <summary><svg><use href="#tune"/></svg>세부 설정 <small id="seedSummary"></small><svg><use href="#down"/></svg></summary>
+        <div class="option" id="seedOption">
+          <label for="seed">원화 시드</label>
+          <input id="seed" type="number" min="0" max="2147483647" step="1" placeholder="무작위">
+          <button id="random" title="무작위 시드" aria-label="무작위 시드"><svg><use href="#dice"/></svg></button>
+        </div>
+        <div class="option"><label for="background">배경 처리</label>
+          <select id="background">
+            <option value="auto">자동 · 투명도 유지</option>
+            <option value="hybrid" data-matte="BEN3 + 잔머리 복원" disabled>BEN3 + 잔머리 복원</option>
+            <option value="remove">기존 방식 · 배경 제거</option>
+            <option value="ben3" data-matte="BEN3" disabled>BEN3</option>
+            <option value="birefnet" data-matte="BiRefNet" disabled>BiRefNet</option>
+            <option value="keep">원본 그대로</option>
+          </select>
+        </div>
+        <p class="hint" id="matteHint" hidden>자동 모드는 투명한 원화를 그대로 사용해요. 배경이 있는 원화는 BEN3로 분리하고 리깅할 때 머리 파츠에 연결된 잔머리를 복원해요.</p>
+        <div class="option">
+          <label for="repair">장식 분리와 가림 복원</label>
+          <input type="checkbox" id="repair" aria-describedby="repairHint" checked>
+        </div>
+        <p class="hint" id="repairHint"></p>
+        <div class="option">
+          <label for="redraw">파츠별 AI 재생성</label>
+          <input type="checkbox" id="redraw" aria-describedby="redrawHint" checked>
+        </div>
+        <p class="hint" id="redrawHint"></p>
+        <p class="hint" id="engine"></p>
+      </details>
+      <div class="actions">
+        <button class="secondary" id="resume" hidden>진행 중인 작업 보기 <svg><use href="#arrow"/></svg></button>
+        <button class="primary" id="build" disabled><svg><use href="#spark"/></svg><span>원화부터 Live2D까지 만들기</span></button>
+        <button class="secondary" id="only" disabled>원화만 먼저 만들기</button>
+      </div>
+      <p id="notice" role="alert" hidden></p>
+    </section>
+    <section class="result" aria-label="제작 결과">
+      <div class="stage" id="stage">
+        <div id="media"></div>
+        <div class="stageTop">
+          <span id="tag">여울 예시</span>
+          <div id="views" role="group" aria-label="미리보기 선택"></div>
+          <button id="fullscreen" title="크게 보기" aria-label="크게 보기"><svg><use href="#expand"/></svg></button>
+        </div>
+        <div id="waiting" hidden><svg><use href="#spark"/></svg><strong>원화를 그리고 있어요</strong></div>
+        <button id="play" hidden>일시 정지</button>
+      </div>
+      <div id="progress" hidden>
+        <div class="row"><strong id="activity" role="status"></strong><button id="cancel">작업 중단</button></div>
+        <ol id="steps"></ol>
+      </div>
+      <div id="summary" class="row">
+        <h2 id="resultTitle">동작 미리보기</h2>
+        <div class="rebuild">
+          <button id="tryStage" hidden><svg><use href="#tune"/></svg>직접 움직이기</button>
+          <button id="upgrade" hidden title="이전 PSD와 복원 원화를 유지하고 새 모델을 별도로 만듭니다.">저장한 파츠로 업데이트</button>
+          <button id="useArt" hidden>이 원화로 모델 만들기 <svg><use href="#arrow"/></svg></button>
+        </div>
+        <p id="info" class="hint"></p>
+      </div>
+      <p id="warning" role="status" hidden></p>
+      <div id="downloads" hidden></div>
+      <details id="sources" class="resultMore" hidden>
+        <summary>원본과 작업 파일<svg aria-hidden="true"><use href="#down"/></svg></summary>
+        <div id="sourceLinks"></div>
+      </details>
+      <details id="report" class="resultMore" hidden>
+        <summary>제작 기록<svg aria-hidden="true"><use href="#down"/></svg></summary>
+        <dl id="reportBody"></dl>
+      </details>
+    </section>
+  </main>
+  <dialog id="liveStage" aria-labelledby="liveTitle">
+    <div class="liveLayout">
+      <div class="liveSurface">
+        <canvas id="liveCanvas" width="800" height="880" aria-label="캐릭터를 드래그하거나 방향키로 고개를 돌려보세요" tabindex="0"></canvas>
+        <p role="status" id="liveMessage"></p>
+      </div>
+      <div class="liveSettings">
+        <div class="row"><h2 id="liveTitle">직접 움직이기</h2>
+          <button id="liveClose" type="button" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+        <p class="hint">화면을 드래그하거나 방향키를 누르면 고개와 몸이 따라와요.</p>
+        <fieldset id="liveControls" disabled>
+          <div role="group" class="liveViews" aria-label="보기 범위">
+            <button data-view="full">전체</button><button data-view="chest" aria-pressed="true">상반신</button><button data-view="head">얼굴</button>
+          </div>
+          <div class="row liveCamera">
+            <label for="liveZoom">확대</label>
+            <input type="range" min="60" max="500" value="100" step="5" id="liveZoom">
+            <button id="liveCenter">가운데로</button>
+          </div>
+          <div class="row liveCamera">
+            <label for="liveBg">배경</label>
+            <select id="liveBg">
+              <option value="mist">안개</option><option value="slate">남색</option>
+              <option value="paper">미색</option><option value="green">청록</option>
+            </select>
+            <button id="livePan" aria-pressed="false" title="화면 이동 모드">화면 이동</button>
+          </div>
+          <div class="row liveFace">
+            <label for="liveExpression">표정</label>
+            <select id="liveExpression"><option value="">기본</option></select>
+          </div>
+          <div class="liveRange" hidden>
+            <label for="liveIntensity">강도</label>
+            <input type="range" min="0" max="100" value="100" id="liveIntensity">
+            <output for="liveIntensity" id="liveIntensityValue">100</output>
+          </div>
+          <div class="row liveActions">
+            <label><input id="liveMove" type="checkbox">자동 회전</label>
+            <label><input id="liveBlink" type="checkbox" checked>깜빡임</label>
+            <label><input id="liveTalk" type="checkbox">말하기</label>
+          </div>
+          <details id="liveInspect" hidden>
+            <summary>파츠와 경계 확인<svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div class="row liveFace">
+              <label for="liveLayer">부위</label>
+              <select id="liveLayer"><option value="">완성 모습</option></select>
+            </div>
+            <div class="row liveFace" hidden>
+              <label for="liveLock">가닥</label>
+              <select id="liveLock"><option value="">모두</option></select>
+            </div>
+            <div class="row liveActions">
+              <label><input id="liveWire" type="checkbox">메시 표시</label>
+              <label><input id="liveHold" type="checkbox">일시 정지</label>
+            </div>
+            <p id="liveInspectionTip" class="hint"></p>
+          </details>
+          <details id="livePose" hidden>
+            <summary><span id="livePoseLabel">소품과 손동작</span><svg aria-hidden="true"><use href="#down"/></svg></summary>
+            <div id="liveSwitches"></div>
+            <div id="liveAxes"></div>
+            <div class="row"><small>미리보기에만 적용돼요.</small><button id="livePoseReset" type="button">원래 자세</button></div>
+          </details>
+          <div class="row"><strong>흔들림</strong><button id="liveReset">모델 기본값</button></div>
+          <div class="liveRange">
+            <label for="liveHair">머리카락</label><input id="liveHair" type="range" min="0" max="100"><output for="liveHair" id="liveHairValue"></output>
+          </div>
+          <div class="liveRange">
+            <label for="liveCloth">옷자락</label><input id="liveCloth" type="range" min="0" max="100"><output for="liveCloth" id="liveClothValue"></output>
+          </div>
+          <button id="liveSave" class="primary">이 흔들림으로 ZIP 받기</button>
+          <p class="hint" id="liveSaveStatus" role="status">머리와 옷의 강도만 바꾼 새 모델을 받아요. 원본은 유지돼요.</p>
+          <button id="liveApply">다음 제작에도 이 값 쓰기</button>
+        </fieldset>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="historyDialog" aria-labelledby="historyTitle">
+    <div class="row"><h2 id="historyTitle">제작 기록</h2><button id="closeHistory" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+    <p class="hint">원화와 모델은 이 컴퓨터에 작업별로 저장됩니다.</p>
+    <div id="historyList"></div>
+  </dialog>
+</body>
+</html>

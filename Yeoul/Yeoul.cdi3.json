@@ -137,6 +137,26 @@
       "Name": "HairCurl"
     },
     {
+      "Id": "ParamHairSideMidL",
+      "GroupId": "EarsHair",
+      "Name": "HairSideMidL"
+    },
+    {
+      "Id": "ParamHairSideMidR",
+      "GroupId": "EarsHair",
+      "Name": "HairSideMidR"
+    },
+    {
+      "Id": "ParamHairLockMidL",
+      "GroupId": "EarsHair",
+      "Name": "HairLockMidL"
+    },
+    {
+      "Id": "ParamHairLockMidR",
+      "GroupId": "EarsHair",
+      "Name": "HairLockMidR"
+    },
+    {
       "Id": "ParamEarSwing",
       "GroupId": "EarsHair",
       "Name": "EarSwing"

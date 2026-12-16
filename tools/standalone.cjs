@@ -2,6 +2,8 @@
 const fs=require('node:fs');
 const text=path=>fs.readFileSync(path,'utf8');
 let html=text('index.html').replace('<link rel="stylesheet" href="web/studio.css">',()=>'<style>'+text('web/studio.css')+'</style>');
+// The portable offline viewer has no local inference server.
+html=html.replace(/<a id="createAvatar".*?<\/a>/,'');
 html=html.replace(/<img src="(art\/mood[0-4]\.png)"/g,(_,src)=>'<img src="data:image/png;base64,'+fs.readFileSync(src).toString('base64')+'"');
 html=html.replace(/<script src="([^"]*)"><\/script>/g,(_,src)=>{
  let code=text(src);

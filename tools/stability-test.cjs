@@ -71,6 +71,41 @@ let response;
 for(let i=0;i<10;i++) response=springDemo.frame(1/60,{pointer:{x:.76,y:.4,age:0}});
 assert.equal(new Set(Object.values(response.strands)).size,10);
 console.log('10 independent hair responses. Roots held fixed.');
+// Check that the intermediate joints bend their own mesh without moving
+// either endpoint. This isolates the extra curvature from total tip travel.
+assert.deepEqual(Object.keys(e.midStrands),['sideL','sideR','lockL','lockR']);
+for(const name of Object.keys(e.midStrands)){
+  const [start,end]=YeHair.parts[name];
+  model.pose({...e,midStrands:{...e.midStrands,[name]:1}});
+  for(const m of model.meshes){
+    const ref=neutral.get(m.name);
+    if(m.name!==name){assert.deepEqual(m.vertices,ref);continue}
+    let bend=0;
+    for(let i=0;i<ref.length;i+=4){
+      const y=m.base[i+1],dx=m.vertices[i]-ref[i];
+      if(y<=start||y>=end)assert.equal(dx,0,name+' detached from root or tip');
+      bend=Math.max(bend,dx);
+    }
+    assert(bend>2,name+' missing intermediate bend');
+  }
+}
+for(const fps of [30,60,120]){
+  const motion=new YeMotion();
+  let peak=0,settling=0,lag=0;
+  for(let i=0;i<fps*6;i++){
+    const time=i/fps, state=motion.frame(1/fps,{pointer:YeMotion.preview(time)});
+    for(const [key,mid] of Object.entries(state.midStrands)){
+      const tip=state.strands[key],shift=Math.abs(tip*YeHair.parts[key][3]);
+      assert(Math.abs(mid)<=1&&Math.abs(tip)<=1);
+      peak=Math.max(peak,shift);
+      lag=Math.max(lag,Math.abs(mid-tip));
+      if(i===Math.round(1.6*fps))settling=Math.max(settling,shift);
+      if(time>=1.95&&time<2)assert(shift<.2,'Excessive overshoot on hold');
+    }
+  }
+  assert(peak>5&&peak<10&&settling>.25&&lag>.05,'Hair lag or range regression');
+  console.log(fps+' fps: peak hair offset '+peak.toFixed(2)+' px, at 1.6 s '+settling.toFixed(2)+' px');
+}
 for(const turn of [-1,0,1])for(const nod of [-1,0,1]){
   const pose={...e,turn,nod,roll:turn*.7};
   const extreme=v=>({...pose,strands:Object.fromEntries(signals.map(k=>[k,v])),left:v,right:v});

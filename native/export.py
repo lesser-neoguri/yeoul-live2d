@@ -11,7 +11,7 @@ import subprocess
 import numpy as np
 
 from moc3.build import RigBuilder, ArtMeshSpec
-from sidecars import HAIR, save_sidecars
+from sidecars import HAIR, MID_HAIR, save_sidecars
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'Yeoul'
@@ -33,14 +33,15 @@ PARAM = dict(
     AngleZ=([-30, 0, 30], 0),
     BodyAngleX=([-10, 0, 10], 0), BodyAngleZ=([-10, 0, 10], 0),
     Breath=([0, 1], 0),
-    EyeLOpen=([0, .10, .22, .55, 1, 1.2], 1),
-    EyeROpen=([0, .10, .22, .55, 1, 1.2], 1),
+    EyeLOpen=([0, .12, .16, .35, .65, 1, 1.2], 1),
+    EyeROpen=([0, .12, .16, .35, .65, 1, 1.2], 1),
     EyeBallX=([-1, 0, 1], 0), EyeBallY=([-1, 0, 1], 0),
     BrowLY=([-1, 0, 1], 0), BrowRY=([-1, 0, 1], 0),
     BrowLAngle=([-1, 0, 1], 0), BrowRAngle=([-1, 0, 1], 0),
-    MouthForm=([-1, 0, 1], 0), MouthOpenY=([0, .05, .14, .5, 1], 0),
+    MouthForm=([-1, -.45, 0, 1], 0), MouthOpenY=([0, .05, .14, .5, 1], 0),
     Cheek=([0, 1], 0),
     **{channel:([-1, 0, 1], 0) for channel,*_ in HAIR.values()},
+    **{channel:([-1, 1], 0) for channel in MID_HAIR.values()},
     EarSwing=([-1, 0, 1], 0), EarTwitch=([-1, 0, 1], 0)
 )
 IDX = {k:i for i,k in enumerate(PARAM)}
@@ -107,7 +108,7 @@ def profile(x,y,turn,nod):
     return rotate_back(x+arc(turn),y,dx,dy)
 
 
-def jaw(x,y,turn,nod):
+def jaw(x,y,turn,nod,opening):
     # A narrower depth range keeps the distant cheek in silhouette.
     X,Y=axes(x,y)
     sy,sp,cp=np.sin(.55*turn),np.sin(-.153*nod),np.cos(.153*nod)
@@ -115,7 +116,9 @@ def jaw(x,y,turn,nod):
     z=155-36*s-.0016*X*X
     dx=(24+57*s)*sy/.523-X*.045*turn*turn-Y*sp*sy*.65
     dy=Y*(cp-1)+z*sp-3*s*turn*turn
-    return rotate_back(x+arc(turn),y,dx,dy)
+    # Open only the lower contour. Apply exactly the same motion to its cast shadow.
+    drop=8*opening*smooth((y-640)/135)
+    return rotate_back(x+arc(turn),y,dx,dy+drop)
 
 
 # Start and end of the free segment, depth offset and lateral travel.
@@ -130,7 +133,7 @@ TIPS = {
 assert TIPS.keys()==HAIR.keys()
 
 
-def hair_layer(name,x,y,turn,nod,spring=0):
+def hair_layer(name,x,y,turn,nod,spring=0,mid=0):
     # Every root, including the pin and ear bases, sits on the same cap.
     u=x-522
     d=np.abs(u)
@@ -153,9 +156,16 @@ def hair_layer(name,x,y,turn,nod,spring=0):
         dy+=(-4*nod-dy)*back
     if name in TIPS:
         start,end,depth,travel=TIPS[name]
-        free=smooth((y-start)/(end-start))
-        dx+=free*(depth*sy+travel*spring)
-        dy+=free*(depth*sp+travel*spring*(-.18 if name=='curl' else .11*u/300))
+        t=(y-start)/(end-start)
+        free=smooth(t)
+        # Two overlapping bends share the old excursion budget at the tip.
+        # Mid response is linear, so its two endpoint keys suffice.
+        if name in MID_HAIR:
+            bend=.46*smooth(t/.66)*mid+.54*smooth((t-.32)/.68)*spring
+        else:
+            bend=free*spring
+        dx+=free*depth*sy+travel*bend
+        dy+=free*depth*sp+travel*bend*(-.18 if name=='curl' else .11*u/300)
     return local(x+arc(turn)+dx,y+dy)
 
 
@@ -192,7 +202,7 @@ class Mesh:
 
 def mesh_for(name, entry, size):
     cell = {'body':24, 'nape':16, 'jaw':14, 'shadow':14, 'cheeks':15,
-            'pin':7,
+            'pin':7, 'mouthOpen':5,
             'earL':13, 'earR':13, 'blush':20}.get(name, 12 if name in FRONT else 11)
     w,h = entry['w'],entry['h']
     nx,ny = max(3,(w+cell-1)//cell), max(2,(h+cell-1)//cell)
@@ -217,12 +227,14 @@ def channels(layer, mesh):
     if layer in FRONT or layer == 'nape':
         # The pin is entirely above the first flexible point of fringeR.
         spring = [HAIR[layer][0]] if layer in HAIR else []
+        if layer in MID_HAIR:
+            spring.append(MID_HAIR[layer])
         return (0,['AngleX','AngleY',*spring],
-                lambda a,b,c=0:hair_layer(layer,x,y,a/30,b/30,c),None)
+                lambda a,b,c=0,d=0:hair_layer(layer,x,y,a/30,b/30,c,d),None)
     if layer in ('jaw','shadow'):
         # The shadow turns with the chin but only appears on the neck.
-        return (0,['AngleX','AngleY'],
-                lambda a,b:local(*jaw(x,y,a/30,b/30)),None)
+        return (0,['AngleX','AngleY','MouthOpenY'],
+                lambda a,b,c:local(*jaw(x,y,a/30,b/30,c)),None)
     if layer == 'cheeks':
         return (1,[],lambda:warped(x,y),None)
     if layer == 'body':
@@ -245,29 +257,45 @@ def channels(layer, mesh):
         ex,ey = EYES[layer[-1]]
         def visible(opening,*_):
             # The closed arc takes over only at the end of the blink.
-            t = float(smooth((opening-.10)/.12))
+            t = float(smooth((opening-.12)/.04))
             return 1-t if close else t
         if layer.startswith('iris'):
             return (1,[eye,'EyeBallX','EyeBallY'],
                     lambda a,b,c: warped(x+12*b,y-6*c+1.6*(1-a)),visible)
         if close:
-            return (1,[eye],lambda a:warped(x,y-4*a),visible)
+            return (1,[eye],lambda a:warped(x,y+1.5*a),visible)
         def eyelid(a):
             px = x-ex
             slope = -.104 if sign<0 else .075
-            hinge = ey+9 + slope*px + .0024*px*px
-            return warped(x,hinge + (y-hinge)*(.07+.93*a))
+            # Drive both lids towards the painted closed arc. Preserve the
+            # thickness of the upper lash above the edge of the sclera.
+            hinge = ey+2.5 + slope*px + .0039*px*px
+            # Close the iris mask before switching lashes. Retain a small
+            # nonzero aperture even on hidden meshes to avoid flat triangles.
+            aperture=.025+.095*smooth((a-.12)/.04) if a<=.16 else .065+.935*a
+            py = hinge + (y-hinge)*aperture
+            if layer.startswith('lash'):
+                rim = ey-22 + .008*np.minimum(px*px,56**2) + slope*px
+                py += np.minimum(y-rim,0)*.42*max(0,1-a)
+            return warped(x,py)
         return (1,[eye],eyelid,visible)
     if layer.startswith('mouth'):
         opened = layer=='mouthOpen'
         mx,my = MOUTH
-        u = np.clip((x-mx)/49,-1.15,1.15)
+        u = np.clip((x-mx)/45,-1.1,1.1)
         def lips(a,b,turn):
-            dx = (x-mx)*(1+.105*b-.048*a)
-            # Keep the lip line on its original sloped axis as the jaw opens.
-            hinge = my - .072*dx
-            dy = (y-hinge)*(.093+.907*a if opened else 1)
-            lip_y = hinge+dy-(u*u)*b*(6 if b>0 else 11)
+            # Independent corners and aperture. A frown stays broad when
+            # closed, then the corners come together to form a rounded vowel.
+            frown,smile=max(0,-b),max(0,b)
+            purse=frown*frown*smooth(a/.5)
+            dx=(x-mx)*(1+.105*smile-.105*frown-.05*a-.45*purse)
+            dx*=1+.14*purse*(1-u*u)
+            hinge=my-.072*dx
+            height=y-(my-.072*(x-mx))
+            dy=height*(.093+.907*a if opened else 1)
+            if opened:
+                dy+=purse*(.18*height-4-8*u*u*smooth(height/30))
+            lip_y=hinge+dy+u*u*(11*frown+7*purse-6*smile)
             return warped(mx+dx+6*turn/30,lip_y)
         def opacity(a,b,turn):
             t = float(smooth((a-.05)/.09))

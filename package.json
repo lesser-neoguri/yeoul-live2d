@@ -5,7 +5,7 @@
     "prestart": "npm run bundle",
     "start": "node tools/serve.cjs",
     "pretest": "npm run bundle",
-    "test": "node tools/test.cjs && node tools/stability-test.cjs && node tools/silhouette-test.cjs && node tools/tracking-test.mjs",
+    "test": "node tools/test.cjs && node tools/stability-test.cjs && node tools/face-test.cjs && node tools/silhouette-test.cjs && node tools/tracking-test.mjs && node --test tools/studio-test.cjs",
     "art": "sh tools/regenerate.sh",
     "bundle": "node tools/bundle.cjs && node tools/expressions.cjs && node tools/standalone.cjs",
     "psd": "node tools/layered.cjs",

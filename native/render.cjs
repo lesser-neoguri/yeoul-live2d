@@ -6,20 +6,27 @@ const {PNG} = require('pngjs')
 const {createCanvas,loadImage} = require('@napi-rs/canvas')
 const rig = JSON.parse(fs.readFileSync(0,'utf8'))
 const modelDir=path.resolve(__dirname,'../Yeoul')
-const tex=PNG.sync.read(fs.readFileSync(path.join(modelDir,rig.texture)))
-const w=1024,h=1612
+const {pyramid,level,sample}=require('./sampler.cjs')
+const textures=(rig.textures||[rig.texture]).map(src=>pyramid(PNG.sync.read(fs.readFileSync(path.resolve(modelDir,src)))))
+const pixel=new Float64Array(4)
+const [w,h]=rig.size || [1024,1612]
+const [ox,oy]=rig.origin || [512,806]
+const scale=rig.ppu || 1024
 function drawPose(pose) {
   const surface = new PNG({width:w,height:h})
   surface.data.fill(0)
   const out = surface.data, masks = new Map()
   const required = new Set(rig.meshes.flatMap(x=>x.masks))
-  for(const i of rig.order) {
+  // Some generated rigs place an iris before the white that masks it.
+  // Compute all stencils independently of their position in the draw order.
+  function raster(i, maskOnly) {
     const alpha=pose.opacity[i], points=pose.xy[i]
-    const {masks:clip, uv, tri} = rig.meshes[i]
-    const stencil = required.has(i) ? new Uint8Array(w*h) : null
+    const {masks:clip, uv, tri,texture=0} = rig.meshes[i]
+    const levels=textures[texture],tex=levels[0]
+    const stencil = maskOnly ? new Uint8Array(w*h) : null
     if(stencil) masks.set(i,stencil)
-    if(alpha<=0)continue
-    const vertices=points.map(([x,y],k)=>[512+x*1024,806-y*1024,
+    if(alpha<=0 && !maskOnly)return
+    const vertices=points.map(([x,y],k)=>[ox+x*scale,oy-y*scale,
              uv[k][0]*tex.width-.5,(1-uv[k][1])*tex.height-.5])
     const touched = new Uint8Array(w*h)
     for(const [a,b,c] of tri) {
@@ -27,6 +34,8 @@ function drawPose(pose) {
       const xmin=Math.max(0,Math.floor(Math.min(ax,bx,cx))),xmax=Math.min(w,Math.ceil(Math.max(ax,bx,cx)))
       const ymin=Math.max(0,Math.floor(Math.min(ay,by,cy))),ymax=Math.min(h,Math.ceil(Math.max(ay,by,cy)))
       const inv=1/((by-cy)*(ax-cx)+(cx-bx)*(ay-cy))
+      if(!Number.isFinite(inv))continue
+      const lod=level(Math.abs(((bu-au)*(cv-av)-(cu-au)*(bv-av))*inv),levels)
       for(let y=ymin;y<ymax;y++) for(let x=xmin;x<xmax;x++) {
         const k=x+y*w
         if(touched[k]) continue
@@ -36,17 +45,19 @@ function drawPose(pose) {
         if(r< -1e-8||s< -1e-8||t< -1e-8)continue
         touched[k]=1
         const u=au*r+bu*s+cu*t, v=av*r+bv*s+cv*t
-        const u0=Math.floor(u), v0=Math.floor(v)
-        const du=u-u0,dv=v-v0
-        let R=0,G=0,B=0,A=0
-        for(let j=0;j<4;j++){
-          const q=(u0+(j&1)+(v0+(j>>1))*tex.width)*4
-          const wt=(j&1?du:1-du)*(j&2?dv:1-dv)*tex.data[q+3]/255
-          A+=wt; R+=tex.data[q]*wt; G+=tex.data[q+1]*wt; B+=tex.data[q+2]*wt
-        }
+        const A=sample(pixel,levels,lod,u,v)/255
         if(!A) continue
-        if(stencil)stencil[k]=Math.round(A*255)
-        const aFactor=clip.length?alpha*masks.get(clip[0])[k]/255:alpha
+        const R=pixel[0]/255,G=pixel[1]/255,B=pixel[2]/255
+        if(stencil) {
+          stencil[k]=Math.round(A*255)
+          continue
+        }
+        let aFactor=alpha
+        if(clip.length) {
+          let uncovered=1
+          for(const id of clip) uncovered*=1-masks.get(id)[k]/255
+          aFactor*=rig.meshes[i].inverted ? uncovered : 1-uncovered
+        }
         if(!aFactor)continue
         const bg=(1-A*aFactor)*out[k*4+3]/255
         const aOut=A*aFactor+bg
@@ -57,9 +68,23 @@ function drawPose(pose) {
       }
     }
   }
+  for(const i of required) raster(i,true)
+  for(const i of pose.order || rig.order) raster(i,false)
   return surface
 }
 async function run(){
+  if(rig.draft) {
+    const panel=createCanvas(1440,960), ctx=panel.getContext('2d')
+    ctx.fillStyle='#f7ebdc'
+    ctx.fillRect(0,0,panel.width,panel.height)
+    for(const [i,pose] of rig.poses.entries()){
+      const image=await loadImage(PNG.sync.write(drawPose(pose)))
+      const [x,y,d]=rig.crop
+      ctx.drawImage(image,x,y,d,d,(i%3)*480,Math.floor(i/3)*480,480,480)
+    }
+    fs.writeFileSync(process.argv[2],panel.toBuffer('image/png'))
+    return
+  }
   if(rig.seams) {
     // At zero roll this rectangle is always inside the silhouette. A hole
     // in the opaque interior indicates a seam between two moving pieces.

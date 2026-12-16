@@ -1,0 +1,1259 @@
+{
+  "scope": "Archived test results. Identifiers refer to local trials, not Git tags. No input art, local paths or account IDs.",
+  "batch19": {
+    "models": 30,
+    "nonempty_issues": 0,
+    "flips": 0
+  },
+  "batch20_median_ms": [
+    83.0,
+    283.0
+  ],
+  "batch21_peak_percent": {
+    "hair": [
+      81.93,
+      120.72
+    ],
+    "fabric": [
+      21.6,
+      41.14
+    ]
+  },
+  "batch22": [
+    {
+      "shoulder_bank_deg": 11.160188068576122,
+      "torso_length_pct": 5.723666423964479,
+      "bone_length_pct": 3.6595610851969163
+    },
+    {
+      "shoulder_bank_deg": 2.8270392005120506,
+      "torso_length_pct": 0.9510569736362771,
+      "bone_length_pct": 1.5015663380436342
+    }
+  ],
+  "batch27": {
+    "073": {
+      "16": {
+        "poses": 65,
+        "jaw_samples": 36,
+        "jaw_rms_peak_px": 1.8671,
+        "jaw_rms_face_fraction": 0.025508,
+        "iris_stretch_peak": {
+          "L": 2.3362,
+          "R": 1.9476
+        }
+      },
+      "17": {
+        "poses": 65,
+        "jaw_samples": 36,
+        "jaw_rms_peak_px": 0.6795,
+        "jaw_rms_face_fraction": 0.009283,
+        "iris_stretch_peak": {
+          "L": 1.1613,
+          "R": 1.157
+        }
+      }
+    },
+    "007": {
+      "16": {
+        "poses": 65,
+        "jaw_samples": 36,
+        "jaw_rms_peak_px": 2.784,
+        "jaw_rms_face_fraction": 0.028556,
+        "iris_stretch_peak": {
+          "L": 2.0083,
+          "R": 1.675
+        }
+      },
+      "17": {
+        "poses": 65,
+        "jaw_samples": 36,
+        "jaw_rms_peak_px": 1.1367,
+        "jaw_rms_face_fraction": 0.011659,
+        "iris_stretch_peak": {
+          "L": 1.1516,
+          "R": 1.1293
+        }
+      }
+    },
+    "011": {
+      "16": {
+        "poses": 65,
+        "jaw_samples": 36,
+        "jaw_rms_peak_px": 1.9937,
+        "jaw_rms_face_fraction": 0.029528,
+        "iris_stretch_peak": {
+          "L": 1.8643,
+          "R": 2.0832
+        }
+      },
+      "17": {
+        "poses": 65,
+        "jaw_samples": 36,
+        "jaw_rms_peak_px": 0.774,
+        "jaw_rms_face_fraction": 0.011462,
+        "iris_stretch_peak": {
+          "L": 1.1401,
+          "R": 1.1517
+        }
+      }
+    }
+  },
+  "batch29": {
+    "073": {
+      "source_match": true,
+      "same_hair": true,
+      "same_physics": true,
+      "same_moc": true,
+      "strands": 76,
+      "parts": 130,
+      "poses": 28,
+      "holes": 0,
+      "gap": 0,
+      "issues": []
+    },
+    "007": {
+      "source_match": true,
+      "same_hair": true,
+      "same_physics": true,
+      "same_moc": true,
+      "strands": 99,
+      "parts": 145,
+      "poses": 28,
+      "holes": 0,
+      "gap": 0,
+      "issues": []
+    },
+    "011": {
+      "source_match": true,
+      "same_hair": true,
+      "same_physics": true,
+      "same_moc": true,
+      "strands": 87,
+      "parts": 132,
+      "poses": 28,
+      "holes": 0,
+      "gap": 1,
+      "issues": []
+    }
+  },
+  "batch37": {
+    "scalp": {
+      "before": {
+        "scalp_skin_neutral_px2": 107,
+        "scalp_skin_peak_px2": 306,
+        "scalp_skin_peak_fraction": 0.021976,
+        "scalp_skin_poses": 28,
+        "scalp_skin_large_poses": 26,
+        "poses": 28
+      },
+      "after": {
+        "scalp_skin_neutral_px2": 0,
+        "scalp_skin_peak_px2": 0,
+        "scalp_skin_peak_fraction": 0.0,
+        "scalp_skin_poses": 0,
+        "scalp_skin_large_poses": 0,
+        "poses": 28
+      }
+    },
+    "garment_overlap": {
+      "before": {
+        "area": 7420,
+        "mean": 9.012,
+        "p95": 27.0,
+        "max": 88,
+        "above8": 2785
+      },
+      "after": {
+        "area": 8193,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0,
+        "above8": 0
+      }
+    }
+  },
+  "studio40": {
+    "before": [
+      13.894497230038175,
+      16.991696435731424
+    ],
+    "after": [
+      0.20486604166445738,
+      0.05257202032410574
+    ]
+  },
+  "studio46_47": {
+    "하늘색 단발": [
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 1.0393048487895182,
+        "jaw_rms": 0.018285,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.044798493932724996,
+            0.9746325300382938,
+            3.469446951953614e-18,
+            0.22489536834282792,
+            0.6119614754128223,
+            0.36267105462547145
+          ],
+          "front": [
+            0.019573949074185512,
+            0.9270324724418766,
+            0.07839558061348656,
+            0.06756538733646217,
+            0.5824498018178864,
+            0.3445826706239902
+          ],
+          "delta_turn": [
+            0.07515292600381787,
+            0.1420019172122331,
+            -0.12070588350189046,
+            0.2714982773230232,
+            0.0900267757803963,
+            0.05197514143183679
+          ],
+          "left": [
+            0.0211286615095388,
+            0.9269275486866717,
+            0.08211310842523739,
+            0.060297930987810625,
+            0.5824901495445499,
+            0.3444373991421218
+          ],
+          "right": [
+            0.09628158751335668,
+            1.0689294658989048,
+            -0.03859277507665306,
+            0.3317962083108338,
+            0.6725169253249462,
+            0.3964125405739586
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.44,
+            "lip": 0.345,
+            "jaw": 0.1689988439701991,
+            "yaw_limits_deg": [
+              -1.4036885016776375,
+              45.096497288826086
+            ]
+          }
+        }
+      },
+      {
+        "mesh": "head_mesh_v3",
+        "nose_left_ratio": 1.039305008839204,
+        "jaw_rms": 0.019437,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.02512743323320952,
+            0.9311600622234458,
+            -6.938893903907228e-18,
+            0.22489558767429574,
+            0.6119608394877153,
+            0.31919922273573054
+          ],
+          "front": [
+            0.023741316536866692,
+            0.8835254917440492,
+            -0.029289367831262698,
+            0.07504302759704945,
+            0.5810198590210848,
+            0.3025056327229644
+          ],
+          "delta_turn": [
+            0.0034168768523988313,
+            0.13940072262701164,
+            0.06035748076642021,
+            0.2589878881882756,
+            0.09231099235260787,
+            0.047089730274403774
+          ],
+          "left": [
+            0.023595186159317903,
+            0.8833616220949988,
+            -0.030441485569021445,
+            0.06813490244948435,
+            0.5809797370064292,
+            0.30238188508856956
+          ],
+          "right": [
+            0.027012063011716735,
+            1.0227623447220104,
+            0.029915995197398765,
+            0.32712279063775995,
+            0.6732907293590371,
+            0.34947161536297333
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.44,
+            "lip": 0.345,
+            "jaw": 0.034499999999999996,
+            "forehead": 0.1578,
+            "chin_offset_px": [
+              -1.236836534101742,
+              -2.7925259217125995
+            ],
+            "yaw_limits_deg": [
+              -1.4036885016776375,
+              45.096497288826086
+            ]
+          }
+        }
+      }
+    ],
+    "은발 · 가린 눈": [
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 0.9824651711169453,
+        "jaw_rms": 0.019191,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.040909453978051936,
+            0.9391660783784535,
+            -2.710505431213761e-20,
+            0.038336308749592506,
+            0.5708638920690704,
+            0.36830218630938305
+          ],
+          "front": [
+            0.02771081067131966,
+            0.9369169440152904,
+            -0.0039176742907602105,
+            0.008173440464857894,
+            0.5696239842693489,
+            0.36729295974594145
+          ],
+          "delta_turn": [
+            0.08625728706793907,
+            0.05621477287942933,
+            0.02626360782339089,
+            0.2034869610895025,
+            0.0340518224987979,
+            0.02216295038063143
+          ],
+          "left": [
+            -0.0024629619105924734,
+            0.9762387202555483,
+            -0.013447319305271148,
+            -0.06230811455894406,
+            0.5944859944893066,
+            0.38175272576624164
+          ],
+          "right": [
+            0.0837943251573466,
+            1.0324534931349776,
+            0.012816288518119742,
+            0.14117884653055846,
+            0.6285378169881045,
+            0.40391567614687307
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.3486404816086768,
+            "lip": 0.21449200181987305,
+            "jaw": 0.09224502751359648,
+            "yaw_limits_deg": [
+              -21.06540022867597,
+              37.77022034949602
+            ]
+          }
+        }
+      },
+      {
+        "mesh": "head_mesh_v3",
+        "nose_left_ratio": 0.9824649830682787,
+        "jaw_rms": 0.018225,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.02046779248531282,
+            0.9116735789999947,
+            -2.710505431213761e-20,
+            0.03833637602574263,
+            0.57086334266007,
+            0.3408102363399247
+          ],
+          "front": [
+            0.018116342393735253,
+            0.9089583461482557,
+            -0.01348856955350786,
+            0.008980918764574193,
+            0.5693422121524139,
+            0.3396161339958418
+          ],
+          "delta_turn": [
+            0.012585249743905992,
+            0.05826452282432004,
+            0.09079562999622509,
+            0.1981557969323508,
+            0.036019732164579876,
+            0.022244790659740166
+          ],
+          "left": [
+            0.011720831613032608,
+            0.9457063815786514,
+            -0.04530921061744933,
+            -0.059505898285377425,
+            0.5934488137687154,
+            0.352257567809936
+          ],
+          "right": [
+            0.0243060813569386,
+            1.0039709044029714,
+            0.04548641937877576,
+            0.13864989864697339,
+            0.6294685459332953,
+            0.37450235846967617
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.3486404816086768,
+            "lip": 0.21449200181987305,
+            "jaw": 0.021449200181987305,
+            "forehead": 0.1468368577930412,
+            "chin_offset_px": [
+              -1.4911658611031684,
+              -1.5460741373294073
+            ],
+            "yaw_limits_deg": [
+              -21.06540022867597,
+              37.77022034949602
+            ]
+          }
+        }
+      }
+    ],
+    "하늘색 단발 · 상반신": [
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 1.0424343182161981,
+        "jaw_rms": 0.017211,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.052938638175488814,
+            0.985425784300256,
+            -4.7704895589362195e-18,
+            0.21485135709740874,
+            0.6175471662762027,
+            0.3678786180240533
+          ],
+          "front": [
+            0.01019912358066856,
+            0.9198963724283283,
+            0.06646967011323117,
+            0.039104755339295486,
+            0.5782668682447138,
+            0.3416295041836145
+          ],
+          "delta_turn": [
+            0.10306855056117965,
+            0.1740792169480031,
+            -0.09900121266772997,
+            0.2975824424479614,
+            0.1067500912346474,
+            0.0673291257133557
+          ],
+          "left": [
+            0.010271688992215273,
+            0.9196669122419284,
+            0.06728513300162793,
+            0.03699153489156662,
+            0.5781541243764432,
+            0.3415127878654852
+          ],
+          "right": [
+            0.11334023955339492,
+            1.0937461291899315,
+            -0.03171607966610204,
+            0.33457397733952804,
+            0.6849042156110906,
+            0.4088419135788409
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.44,
+            "lip": 0.345,
+            "jaw": 0.169,
+            "yaw_limits_deg": [
+              -0.3849218809814584,
+              46.115078119018534
+            ]
+          }
+        }
+      },
+      {
+        "mesh": "head_mesh_v3",
+        "nose_left_ratio": 1.0424348945326698,
+        "jaw_rms": 0.018906,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.02905979880677868,
+            0.9356962581766002,
+            -1.734723475976807e-18,
+            0.21485139209704576,
+            0.6175470019703085,
+            0.31814925620629164
+          ],
+          "front": [
+            0.011385687350618722,
+            0.8727466389036975,
+            -0.04062049940340556,
+            0.04364774780940947,
+            0.5779078919424127,
+            0.29483874696128487
+          ],
+          "delta_turn": [
+            0.0291827030050495,
+            0.16696406561867827,
+            0.07744949713824847,
+            0.2899323429740982,
+            0.10737499839491571,
+            0.05958906722376256
+          ],
+          "left": [
+            0.011144079361143576,
+            0.8725294019222486,
+            -0.04106878834282817,
+            0.0415897994956936,
+            0.5777907045254744,
+            0.29473869739677416
+          ],
+          "right": [
+            0.040326782366193074,
+            1.0394934675409269,
+            0.0363807087954203,
+            0.3315221424697918,
+            0.6851657029203901,
+            0.3543277646205367
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.44,
+            "lip": 0.345,
+            "jaw": 0.034499999999999996,
+            "forehead": 0.1578,
+            "chin_offset_px": [
+              -4.001899097163805,
+              -9.142632186295268
+            ],
+            "yaw_limits_deg": [
+              -0.3849218809814584,
+              46.115078119018534
+            ]
+          }
+        }
+      }
+    ],
+    "항해사": [
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 0.945628436808148,
+        "jaw_rms": 0.010202,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.006914724914863014,
+            1.093643332269805,
+            -8.673617379884035e-19,
+            0.019379931568156174,
+            0.7317632120310955,
+            0.3618801202387094
+          ],
+          "front": [
+            0.013897515669040352,
+            1.0953861376802105,
+            0.0013769922322280767,
+            0.029422166059235328,
+            0.7329325902195437,
+            0.3624535474606668
+          ],
+          "delta_turn": [
+            0.10321911291750732,
+            -0.025846834853732847,
+            0.02483567277476717,
+            0.17508666689971658,
+            -0.017213730752059897,
+            -0.00863310410167295
+          ],
+          "left": [
+            -0.045540099305984766,
+            1.1879582439858063,
+            -0.013028251216317099,
+            -0.069636999742217,
+            0.7948911271442919,
+            0.3930671168415144
+          ],
+          "right": [
+            0.05767901361152255,
+            1.1621114091320734,
+            0.01180742155845007,
+            0.10544966715749958,
+            0.777677396392232,
+            0.38443401273984146
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.31490533694900014,
+            "lip": 0.15229718882304794,
+            "jaw": 0.085,
+            "yaw_limits_deg": [
+              -33.56108059579472,
+              26.438919404205283
+            ]
+          }
+        }
+      },
+      {
+        "mesh": "head_mesh_v3",
+        "nose_left_ratio": 0.9456296017443497,
+        "jaw_rms": 0.009633,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.006914394515424433,
+            1.0450971998444982,
+            4.336808689942018e-19,
+            0.019379756375682265,
+            0.7317626265897187,
+            0.31333457325477954
+          ],
+          "front": [
+            0.008439698771934153,
+            1.0466516528931529,
+            0.005466145697590639,
+            0.028265433734871826,
+            0.732854743542464,
+            0.3137969093506888
+          ],
+          "delta_turn": [
+            0.02632961298309822,
+            -0.02657220599800514,
+            0.09495474223943301,
+            0.15497550954735728,
+            -0.018536943762669678,
+            -0.00803526223533546
+          ],
+          "left": [
+            -0.005613664215738699,
+            1.1360358818861522,
+            -0.04848089498430508,
+            -0.05948875821098167,
+            0.7954736782997941,
+            0.34056220358635814
+          ],
+          "right": [
+            0.02071594876735952,
+            1.109463675888147,
+            0.046473847255127924,
+            0.0954867513363756,
+            0.7769367345371244,
+            0.3325269413510227
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.31490533694900014,
+            "lip": 0.15229718882304794,
+            "jaw": 0.015229718882304795,
+            "forehead": 0.14278864043388,
+            "chin_offset_px": [
+              0.0,
+              -3.189322899315876
+            ],
+            "yaw_limits_deg": [
+              -33.56108059579472,
+              26.438919404205283
+            ]
+          }
+        }
+      }
+    ],
+    "손하트 · 메이드": [
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 0.9353790480175359,
+        "jaw_rms": 0.01351,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            -0.01742581067847471,
+            1.0519807315037562,
+            -6.830473686658678e-18,
+            -0.020346255646288815,
+            0.5191306068383175,
+            0.5328501246654387
+          ],
+          "front": [
+            0.0191842868265339,
+            1.042615936769752,
+            0.0008564714652258301,
+            0.029849121327538454,
+            0.5142428667101215,
+            0.5283730700596305
+          ],
+          "delta_turn": [
+            0.10147272038963148,
+            -0.09471983131950212,
+            0.004113055684777003,
+            0.23907920646207348,
+            -0.050564998380811965,
+            -0.04415483293869016
+          ],
+          "left": [
+            -0.06710388755116106,
+            1.1658181156134917,
+            -0.0023812956176746526,
+            -0.13417816038724997,
+            0.5785429514472329,
+            0.5872751641662588
+          ],
+          "right": [
+            0.03436883283847041,
+            1.0710982842939896,
+            0.0017317600671023507,
+            0.10490104607482352,
+            0.5279779530664209,
+            0.5431203312275686
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.44,
+            "lip": 0.18230559136066227,
+            "jaw": 0.10390460743674887,
+            "yaw_limits_deg": [
+              -38.93647104340909,
+              18.025288475684835
+            ]
+          }
+        }
+      },
+      {
+        "mesh": "head_mesh_v3",
+        "nose_left_ratio": 0.9353879720694434,
+        "jaw_rms": 0.014767,
+        "flips": 0,
+        "profile": {
+          "neutral": [
+            0.0037152945962149464,
+            0.9955538127166561,
+            4.228388472693467e-18,
+            -0.02034631766922454,
+            0.5191305731575185,
+            0.47642323955913757
+          ],
+          "front": [
+            0.006761091239121688,
+            0.986615762537294,
+            0.021953507866831673,
+            0.020574730673137875,
+            0.513998271559255,
+            0.47261749097803896
+          ],
+          "delta_turn": [
+            0.008212844554785454,
+            -0.09192398775692312,
+            0.1079521690673953,
+            0.19530046426659753,
+            -0.0519762548518099,
+            -0.03994773290511322
+          ],
+          "left": [
+            0.00902291894152571,
+            1.1047014784875961,
+            -0.054226750016560465,
+            -0.1134646799497726,
+            0.5792027934262459,
+            0.5254986850613502
+          ],
+          "right": [
+            0.017235763496311163,
+            1.012777490730673,
+            0.05372541905083483,
+            0.08183578431682491,
+            0.527226538574436,
+            0.485550952156237
+          ],
+          "z": {
+            "vertices": 9409,
+            "triangles": 18432,
+            "nose": 0.44,
+            "lip": 0.18230559136066227,
+            "jaw": 0.018230559136066228,
+            "forehead": 0.1578,
+            "chin_offset_px": [
+              3.7134143713124597,
+              -9.102666161625395
+            ],
+            "yaw_limits_deg": [
+              -38.93647104340909,
+              18.025288475684835
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "studio44_46": {
+    "하늘색 단발": [
+      {
+        "mesh": "head_mesh_v1",
+        "nose_left_ratio": 1.5409631357525926,
+        "jaw_rms": 0.018309,
+        "flips": 0
+      },
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 1.0393048487895182,
+        "jaw_rms": 0.018285,
+        "flips": 0
+      }
+    ],
+    "은발 · 가린 눈": [
+      {
+        "mesh": "head_mesh_v1",
+        "nose_left_ratio": 1.2598282529072258,
+        "jaw_rms": 0.01949,
+        "flips": 0
+      },
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 0.9824651711169453,
+        "jaw_rms": 0.019191,
+        "flips": 0
+      }
+    ],
+    "하늘색 단발 · 상반신": [
+      {
+        "mesh": "head_mesh_v1",
+        "nose_left_ratio": 1.5924642572553835,
+        "jaw_rms": 0.016943,
+        "flips": 0
+      },
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 1.0424343182161981,
+        "jaw_rms": 0.017211,
+        "flips": 0
+      }
+    ],
+    "항해사": [
+      {
+        "mesh": "head_mesh_v1",
+        "nose_left_ratio": 0.9859101735069562,
+        "jaw_rms": 0.009594,
+        "flips": 0
+      },
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 0.945628436808148,
+        "jaw_rms": 0.010202,
+        "flips": 0
+      }
+    ],
+    "손하트 · 메이드": [
+      {
+        "mesh": "head_mesh_v1",
+        "nose_left_ratio": 0.8894721010641421,
+        "jaw_rms": 0.013726,
+        "flips": 0
+      },
+      {
+        "mesh": "head_mesh_v2",
+        "nose_left_ratio": 0.9353790480175359,
+        "jaw_rms": 0.01351,
+        "flips": 0
+      }
+    ]
+  },
+  "studio49": {
+    "before1536": {
+      "frames": 210,
+      "min_pixels": 2264,
+      "peak_pixels": 2406,
+      "peak_frame": 39,
+      "frames_visible": 210
+    },
+    "after1536": {
+      "frames": 210,
+      "min_pixels": 0,
+      "peak_pixels": 0,
+      "peak_frame": 0,
+      "frames_visible": 0
+    },
+    "after1280": {
+      "frames": 210,
+      "min_pixels": 0,
+      "peak_pixels": 0,
+      "peak_frame": 0,
+      "frames_visible": 0
+    }
+  },
+  "studio50": [
+    {
+      "id": "01-Denim",
+      "ab_change": "두 무릎 앞을 덮던 코트 안감을 바지 뒤로 배치",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 73,
+        "minimum_vertical_margin_px": 45,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00298
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "02-Violet",
+      "ab_change": "고개를 따라가던 양쪽 리본을 소매에 고정",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 71,
+        "minimum_vertical_margin_px": 45,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00145
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "03-Hoodie",
+      "ab_change": "후드 뒤에 가려졌던 머리카락을 어깨 앞으로 복원",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 79,
+        "minimum_vertical_margin_px": 45,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00306
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "04-Azure",
+      "ab_change": "양손을 허리에 붙이고 팔찌가 손목을 따라오도록 수정",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 68,
+        "minimum_vertical_margin_px": 45,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00245
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "05-Ivory",
+      "ab_change": "원화에서 치마 뒤로 숨은 두 손의 가림 순서를 복원",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 74,
+        "minimum_vertical_margin_px": 46,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00311
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "06-Cargo",
+      "ab_change": "허리에 얹은 손과 반대편 소매 장식의 움직임을 각각 연결",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 74,
+        "minimum_vertical_margin_px": 47,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 46,
+        "largest_isolated_frame": 99,
+        "largest_frame_area_change": 0.00248
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "07-Festival",
+      "ab_change": "허벅지 앞에 남던 치마 안감을 사선 밑단 뒤로 정리",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 45,
+        "minimum_vertical_margin_px": 46,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00107
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "08-Rose",
+      "ab_change": null,
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 26,
+        "minimum_vertical_margin_px": 78,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 69,
+        "largest_isolated_frame": 71,
+        "largest_frame_area_change": 0.00247
+      },
+      "repair_notes": [
+        "자동 복원 검수에서 제외된 부분은 기존 분리 방식을 사용했습니다."
+      ]
+    },
+    {
+      "id": "09-Dots",
+      "ab_change": "오른쪽 소매가 반바지와 허벅지 뒤로 이어지도록 조정",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 120,
+        "minimum_vertical_margin_px": 45,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00134
+      },
+      "repair_notes": []
+    },
+    {
+      "id": "10-Lace",
+      "ab_change": "뒷머리에 붙은 검은 레이스를 치마에 연결하고 양쪽 리본 복원",
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 41,
+        "minimum_vertical_margin_px": 46,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 53,
+        "largest_isolated_frame": 7,
+        "largest_frame_area_change": 0.00178
+      },
+      "repair_notes": []
+    }
+  ],
+  "studio51": [
+    {
+      "id": "06-Cargo",
+      "time_seconds": 0,
+      "version": "fold51",
+      "previous_model_sha256": "44513a6c4f050be6e93a77d6b0801c3ad81b7d6c0b614ab15bdc8d17b478203a",
+      "model_sha256": "6d31bbd6ebeb7e4aee1896977a2b43aeb1cc6f47d3ce18a23fa836162779a1ba",
+      "reused_psd": true,
+      "ab_change": "멜빵 안쪽의 색을 복원하고 소매 뒤로 끝단 연결",
+      "unmatched_masks": [],
+      "accessory_status": null,
+      "previous_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 74,
+        "minimum_vertical_margin_px": 47,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 46,
+        "largest_isolated_frame": 99,
+        "largest_frame_area_change": 0.00248
+      },
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 74,
+        "minimum_vertical_margin_px": 47,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00244
+      },
+      "repair_notes": [],
+      "flips": 0,
+      "poses": 478
+    },
+    {
+      "id": "08-Rose",
+      "time_seconds": 7,
+      "version": "ink51",
+      "previous_model_sha256": "6432a157a60a60f62e0c764e59a0814d7d86864d6d78e3cc858627b6a100d6d6",
+      "model_sha256": "6432a157a60a60f62e0c764e59a0814d7d86864d6d78e3cc858627b6a100d6d6",
+      "reused_psd": false,
+      "ab_change": "전신에서 희미해지던 잔머리의 색과 선 보강",
+      "unmatched_masks": [
+        {
+          "labeled_pixels": {
+            "head": 16304,
+            "held": 9703,
+            "wear": 3088
+          },
+          "fitted": 0,
+          "nonblack_background": 0.9967
+        },
+        {
+          "labeled_pixels": {
+            "head": 5869,
+            "held": 4525,
+            "wear": 1331
+          },
+          "fitted": 0,
+          "nonblack_background": 0.9878
+        }
+      ],
+      "accessory_status": "not_detected",
+      "previous_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 26,
+        "minimum_vertical_margin_px": 78,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 69,
+        "largest_isolated_frame": 71,
+        "largest_frame_area_change": 0.00247
+      },
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 26,
+        "minimum_vertical_margin_px": 78,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00257
+      },
+      "repair_notes": [],
+      "flips": 0,
+      "poses": 469
+    },
+    {
+      "id": "10-Lace",
+      "time_seconds": 14,
+      "version": "veil51",
+      "previous_model_sha256": "38fd526a9268a5bf8d56c52726c15713c8219d7ba8870126a8b99dafae253e2b",
+      "model_sha256": "c03293b49922dbaf53788ec7cbb6a4f7a3868faaaf5adf2a363bbb22662ceb5e",
+      "reused_psd": true,
+      "ab_change": "머리를 따라가던 리본 끈을 양쪽 소매에 연결",
+      "unmatched_masks": [],
+      "accessory_status": null,
+      "previous_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 41,
+        "minimum_vertical_margin_px": 46,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 53,
+        "largest_isolated_frame": 7,
+        "largest_frame_area_change": 0.00178
+      },
+      "preview_audit": {
+        "full_frames": 210,
+        "canvas": [
+          600,
+          1160
+        ],
+        "minimum_horizontal_margin_px": 41,
+        "minimum_vertical_margin_px": 46,
+        "touching_edges_frames": 0,
+        "largest_isolated_area_px": 0,
+        "largest_isolated_frame": 1,
+        "largest_frame_area_change": 0.00162
+      },
+      "repair_notes": [],
+      "flips": 0,
+      "poses": 481
+    }
+  ],
+  "videos": {
+    "01-Before-after.mp4": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 630,
+      "fps": 30,
+      "sha256": "566e002a479a4ae78a908d859dd688f0927e29419e7832652585f1af8757dd5d"
+    },
+    "02-Full-body.mp4": {
+      "width": 2332,
+      "height": 886,
+      "frames": 210,
+      "fps": 30,
+      "sha256": "15652bf71254f2910b1d29bc05f772401d976d0105a0fd282c074eefbc66fcb5"
+    }
+  },
+  "archives": {
+    "AutoAvatar-06-Cargo.zip": "3c5fd3ed6b7df544f342a03794bf5807788611ac641bd9a1f4c7f00bacf6da30",
+    "AutoAvatar-08-Rose.zip": "a335c6325a0ddc56ee92cae8358473f027562e65cf4f4f149c95e36fffea4c9a",
+    "AutoAvatar-10-Lace.zip": "411f0bdcb38be5dd109af9180e892f8ed22c5b80f6bf271abef6bdbf606d437f"
+  },
+  "notes": [
+    "각 모델의 전신을 600 × 1160으로 렌더링한 뒤 210프레임을 모두 검사했습니다.",
+    "알파값이 96을 넘는 영역에서 목 아래에 위치하며 두 눈 사이 거리 제곱의 1.8%보다 큰 분리 조각을 집계합니다. 작은 틈, 안쪽 겹침, 색 차이는 별도 확인이 필요합니다.",
+    "08번은 원화에서 다시 생성했습니다. Qwen 마스크 2개를 모두 기각했고 WD 태그 검사 후 원본을 유지했습니다. 06번과 10번은 기존 PSD에서 모델을 다시 빌드했습니다."
+  ]
+}
